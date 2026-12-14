@@ -1,0 +1,15 @@
+<svg viewBox="0 0 1200 760" width="1200" height="760" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic bicycle route from BITS Pilani to CSIR–CEERI">
+<defs><pattern id="grid" width="52" height="52" patternUnits="userSpaceOnUse"><path d="M52 0H0V52" fill="none" stroke="#dacda7" opacity=".54"/></pattern>
+<pattern id="trees" width="50" height="44" patternUnits="userSpaceOnUse"><circle cx="16" cy="17" r="12" fill="#81ab95" opacity=".62"/><circle cx="26" cy="21" r="11" fill="#588c7b" opacity=".33"/></pattern></defs>
+<rect width="1200" height="760" fill="#faf6e9"/><rect width="1200" height="760" fill="url(#grid)"/>
+<g transform="rotate(-14 600 390)"><path d="M-20 158H391V300H-20ZM610 14H1260V300H612ZM387 533H753V900H387Z" fill="#dce7d2"/>
+<path d="M630 52H1260V276H630ZM424 550H720V836H424Z" fill="url(#trees)"/>
+<path d="M-78 103H442V906M528 -120V250H1400M-141 481H1320M-62 662H1150M610 -20V273L810 459V900M-76 308H390L527 435H1320M94 198V389L222 535H1300M919 76V570L1030 805M130 876V672L375 408V-48" stroke="#e8dec5" stroke-width="35" fill="none"/>
+<path d="M-78 103H442V906M528 -120V250H1400M-141 481H1320M-62 662H1150M610 -20V273L810 459V900M-76 308H390L527 435H1320M94 198V389L222 535H1300M919 76V570L1030 805M130 876V672L375 408V-48" stroke="white" stroke-width="28" fill="none"/></g>
+<g font-family="sans-serif" fill="#172e40"><text x="56" y="103" font-size="80" font-weight="700">Pilani</text><text x="62" y="151" font-size="26" letter-spacing="4">RAJASTHAN</text>
+<path d="M931 493C737 596 668 361 570 404S408 291 236 352" stroke="white" fill="none" stroke-width="30"/>
+<path d="M931 493C737 596 668 361 570 404S408 291 236 352" stroke="#df5828" fill="none" stroke-width="12" stroke-dasharray="10 21" stroke-linecap="round"/>
+<g fill="#e75520" stroke="white" stroke-width="12"><circle cx="931" cy="493" r="32"/><circle cx="236" cy="352" r="32"/></g>
+<g font-size="50" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#faf6e9" stroke-width="13"><text x="236" y="289">CSIR–CEERI</text><text x="931" y="432">BITS Pilani</text></g>
+<g transform="translate(580 312) scale(-1 1)" fill="none" stroke="#17344b" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"><circle cx="-51" cy="12" r="33"/><circle cx="51" cy="12" r="33"/><path d="M-51 12L-15 -40 5 12 -51 12M5 12 29 -35 -15 -40M51 12L24 -57H51M-32 -44H-6"/></g>
+<text x="60" y="702" font-size="24" letter-spacing="2">ILLUSTRATED ROUTE</text></g></svg>

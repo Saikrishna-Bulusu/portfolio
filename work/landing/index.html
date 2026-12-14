@@ -10,6 +10,8 @@
 <meta content="I compared two landing policies in the same simulated yard under 18 m/s wind." name="description"/>
 <title>RL Drone Landing | Saikrishna Bulusu</title>
 <link href="../../style.css" rel="stylesheet"/>
+<link rel="stylesheet" href="../../project-media.css"/>
+<script defer src="../../viewer.js?v=proof1"></script>
 </head>
 <body class="inner">
 <a class="skip" href="#main">Skip to content</a>
@@ -47,11 +49,17 @@
 <div><p class="ticket">Reinforcement learning</p><h1>RL Drone Landing</h1></div>
 <p class="abstract">I compared two landing policies in the same simulated yard under 18 m/s wind.</p>
 </div>
-<section aria-labelledby="study-heading" class="process">
-<a aria-label="Enlarge the RL Drone Landing exhibit" class="miniature" data-kind="i" href="../../art/landing-stand.webp">
-<img alt="RL Drone Landing · Exhibition model" height="1840" src="../../art/landing-stand.webp" width="1600"/>
-<span>Exhibition model <b aria-hidden="true">⤢</b></span>
+<section class="project-visuals" aria-label="Project media">
+<a data-kind="v" data-file="oak" href="../../art/oak.webm" aria-label="Play OAK-D policy">
+ <span class="frame"><img alt="OAK-D policy" src="../../art/oak.webp" fetchpriority="high"/><span aria-hidden="true" class="expand play"><svg viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z" fill="currentColor"/></svg></span></span>
+ <span class="legend"><strong>OAK-D policy</strong><small>23 s</small></span>
 </a>
+<a data-kind="v" data-file="lidar" href="../../art/lidar.webm" aria-label="Play 2D LiDAR policy">
+ <span class="frame"><img alt="2D LiDAR policy" src="../../art/lidar.webp" decoding="async"/><span aria-hidden="true" class="expand play"><svg viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z" fill="currentColor"/></svg></span></span>
+ <span class="legend"><strong>2D LiDAR policy</strong><small>24 s</small></span>
+</a>
+</section>
+<section aria-labelledby="study-heading" class="process details">
 <div><h2 id="study-heading">How does the sensor change a landing?</h2><ol><li><strong>Two policies</strong><p>One policy used an OAK-D camera. The other used a 2D LiDAR.</p></li><li><strong>One scenario</strong><p>I ran both policies in the same simulated yard with the same wind setting.</p></li><li><strong>Scope</strong><p>The comparison describes those two simulation runs. Real flights would need separate testing.</p></li></ol></div></section>
 </article>
 <dialog aria-label="Project viewer" class="viewer">
@@ -60,7 +68,7 @@
 </div>
 <div class="display"></div>
 </dialog>
-<script defer="" src="../../viewer.js"></script>
+
 <dialog aria-labelledby="panel-name" id="project-panel">
 <div class="panel-head"><h2 id="panel-name">Projects</h2><button aria-label="Close projects" class="panel-x" type="button">×</button></div>
 <div aria-label="Filter projects" class="panel-filters" role="group"><button aria-pressed="true" data-category="all" type="button">All</button><button aria-pressed="false" data-category="vision" type="button">Computer vision</button><button aria-pressed="false" data-category="robotics" type="button">Robotics</button><button aria-pressed="false" data-category="simulation" type="button">Simulation</button><button aria-pressed="false" data-category="engineering" type="button">Engineering</button></div>

@@ -10,6 +10,8 @@
 <meta content="I combined GPS, gyroscope and LiDAR readings in a Kalman filter to estimate a vehicle’s motion." name="description"/>
 <title>Sensor Fusion | Saikrishna Bulusu</title>
 <link href="../../style.css" rel="stylesheet"/>
+<link rel="stylesheet" href="../../project-media.css"/>
+<script defer src="../../viewer.js?v=proof1"></script>
 </head>
 <body class="inner">
 <a class="skip" href="#main">Skip to content</a>
@@ -47,11 +49,13 @@
 <div><p class="ticket">UTS · State estimation · C++</p><h1>Sensor Fusion</h1></div>
 <p class="abstract">I combined GPS, gyroscope and LiDAR readings in a Kalman filter to estimate a vehicle’s motion.</p>
 </div>
-<section aria-labelledby="study-heading" class="process">
-<a aria-label="Enlarge the Sensor Fusion exhibit" class="miniature" data-kind="i" href="../../art/fusion-stand.webp">
-<img alt="Sensor Fusion · Exhibition model" height="1840" src="../../art/fusion-stand.webp" width="1600"/>
-<span>Exhibition model <b aria-hidden="true">⤢</b></span>
+<section class="project-visuals" aria-label="Project media">
+<a data-kind="v" data-file="filter" href="../../art/filter.webm" aria-label="Play Position and heading estimates">
+ <span class="frame"><img alt="Position and heading estimates" src="../../art/filter.webp" fetchpriority="high"/><span aria-hidden="true" class="expand play"><svg viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z" fill="currentColor"/></svg></span></span>
+ <span class="legend"><strong>Position and heading estimates</strong><small>8 s</small></span>
 </a>
+</section>
+<section aria-labelledby="study-heading" class="process details">
 <div><h2 id="study-heading">Where is the vehicle heading?</h2><ol><li><strong>Measurements</strong><p>I brought GPS, gyroscope and LiDAR readings into a common estimation problem.</p></li><li><strong>Kalman filter</strong><p>I used C++ to combine predictions of the vehicle’s motion with sensor measurements.</p></li><li><strong>Output</strong><p>I tracked position and heading together to see how the estimated motion evolved over time.</p></li></ol></div></section>
 </article>
 <dialog aria-label="Project viewer" class="viewer">
@@ -60,7 +64,7 @@
 </div>
 <div class="display"></div>
 </dialog>
-<script defer="" src="../../viewer.js"></script>
+
 <dialog aria-labelledby="panel-name" id="project-panel">
 <div class="panel-head"><h2 id="panel-name">Projects</h2><button aria-label="Close projects" class="panel-x" type="button">×</button></div>
 <div aria-label="Filter projects" class="panel-filters" role="group"><button aria-pressed="true" data-category="all" type="button">All</button><button aria-pressed="false" data-category="vision" type="button">Computer vision</button><button aria-pressed="false" data-category="robotics" type="button">Robotics</button><button aria-pressed="false" data-category="simulation" type="button">Simulation</button><button aria-pressed="false" data-category="engineering" type="button">Engineering</button></div>

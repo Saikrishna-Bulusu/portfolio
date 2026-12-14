@@ -10,6 +10,8 @@
 <meta content="I reconstructed missing regions in CIFAR‑10 images and explored how to repair damage in paintings." name="description"/>
 <title>Image restoration | Saikrishna Bulusu</title>
 <link href="../../style.css" rel="stylesheet"/>
+<link rel="stylesheet" href="../../project-media.css"/>
+<script defer src="../../viewer.js?v=proof1"></script>
 </head>
 <body class="inner">
 <a class="skip" href="#main">Skip to content</a>
@@ -47,11 +49,29 @@
 <div><p class="ticket">Digital Image Processing course</p><h1>Image restoration</h1></div>
 <p class="abstract">I reconstructed missing regions in CIFAR‑10 images and explored how to repair damage in paintings.</p>
 </div>
-<section aria-labelledby="study-heading" class="process">
-<a aria-label="Enlarge the Image restoration exhibit" class="miniature" data-kind="i" href="../../art/cifar-stand.webp">
-<img alt="Image restoration · Exhibition model" height="1840" src="../../art/cifar-stand.webp" width="1600"/>
-<span>Exhibition model <b aria-hidden="true">⤢</b></span>
+<section class="project-visuals" aria-label="Project media">
+<a data-kind="i" data-file="masked" href="../../art/masked.webp" aria-label="Enlarge Original, masked and reconstructed">
+ <span class="frame"><img alt="Original, masked and reconstructed" src="../../art/masked.webp" fetchpriority="high"/><span aria-hidden="true" class="expand"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11" stroke="currentColor" fill="none" stroke-width="2"/></svg></span></span>
+ <span class="legend"><strong>Original, masked and reconstructed</strong><small>CIFAR‑10</small></span>
 </a>
+<a data-kind="i" data-file="before" href="../../art/before.webp" aria-label="Enlarge Study I · before">
+ <span class="frame"><img alt="Study I · before" src="../../art/before.webp" decoding="async"/><span aria-hidden="true" class="expand"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11" stroke="currentColor" fill="none" stroke-width="2"/></svg></span></span>
+ <span class="legend"><strong>Study I · before</strong></span>
+</a>
+<a data-kind="i" data-file="repair" href="../../art/repair.webp" aria-label="Enlarge Study I · after">
+ <span class="frame"><img alt="Study I · after" src="../../art/repair.webp" loading="lazy" decoding="async"/><span aria-hidden="true" class="expand"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11" stroke="currentColor" fill="none" stroke-width="2"/></svg></span></span>
+ <span class="legend"><strong>Study I · after</strong></span>
+</a>
+<a data-kind="i" data-file="before-two" href="../../art/before-two.webp" aria-label="Enlarge Study II · before">
+ <span class="frame"><img alt="Study II · before" src="../../art/before-two.webp" loading="lazy" decoding="async"/><span aria-hidden="true" class="expand"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11" stroke="currentColor" fill="none" stroke-width="2"/></svg></span></span>
+ <span class="legend"><strong>Study II · before</strong></span>
+</a>
+<a data-kind="i" data-file="repair-two" href="../../art/repair-two.webp" aria-label="Enlarge Study II · after">
+ <span class="frame"><img alt="Study II · after" src="../../art/repair-two.webp" loading="lazy" decoding="async"/><span aria-hidden="true" class="expand"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11" stroke="currentColor" fill="none" stroke-width="2"/></svg></span></span>
+ <span class="legend"><strong>Study II · after</strong></span>
+</a>
+</section>
+<section aria-labelledby="study-heading" class="process details">
 <div><h2 id="study-heading">What belongs in the missing region?</h2><ol><li><strong>Mask</strong><p>I hid rectangular regions of CIFAR-10 images for my Digital Image Processing course.</p></li><li><strong>Reconstruction</strong><p>I used a context encoder in PyTorch to reconstruct the missing pixels from the surrounding image.</p></li><li><strong>Comparison</strong><p>I compared the reconstruction with the original and explored the same problem in damaged paintings.</p></li></ol></div></section>
 </article>
 <dialog aria-label="Project viewer" class="viewer">
@@ -60,7 +80,7 @@
 </div>
 <div class="display"></div>
 </dialog>
-<script defer="" src="../../viewer.js"></script>
+
 <dialog aria-labelledby="panel-name" id="project-panel">
 <div class="panel-head"><h2 id="panel-name">Projects</h2><button aria-label="Close projects" class="panel-x" type="button">×</button></div>
 <div aria-label="Filter projects" class="panel-filters" role="group"><button aria-pressed="true" data-category="all" type="button">All</button><button aria-pressed="false" data-category="vision" type="button">Computer vision</button><button aria-pressed="false" data-category="robotics" type="button">Robotics</button><button aria-pressed="false" data-category="simulation" type="button">Simulation</button><button aria-pressed="false" data-category="engineering" type="button">Engineering</button></div>

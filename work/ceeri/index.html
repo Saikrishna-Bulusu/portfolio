@@ -10,6 +10,8 @@
 <meta content="I designed and simulated a silicon pressure sensor for an autonomous underwater vehicle." name="description"/>
 <title>Piezoresistive pressure sensor | Saikrishna Bulusu</title>
 <link href="../../style.css" rel="stylesheet"/>
+<link rel="stylesheet" href="../../project-media.css"/>
+<script defer src="../../viewer.js?v=proof1"></script>
 </head>
 <body class="inner">
 <a class="skip" href="#main">Skip to content</a>
@@ -47,11 +49,33 @@
 <div><p class="ticket">CSIR–CEERI · COMSOL</p><h1>Piezoresistive pressure sensor</h1></div>
 <p class="abstract">I designed and simulated a silicon pressure sensor for an autonomous underwater vehicle.</p>
 </div>
-<section aria-labelledby="study-heading" class="process">
-<a aria-label="Enlarge the Piezoresistive pressure sensor exhibit" class="miniature" data-kind="i" href="../../art/ceeri-stand.webp">
-<img alt="Piezoresistive pressure sensor · Exhibition model" height="1840" src="../../art/ceeri-stand.webp" width="1600"/>
-<span>Exhibition model <b aria-hidden="true">⤢</b></span>
+<section class="project-visuals" aria-label="Project media">
+<a data-kind="i" data-file="silicon" href="../../art/silicon.webp" aria-label="Enlarge Etched diaphragm">
+ <span class="frame"><img alt="Etched diaphragm" src="../../art/silicon.webp" fetchpriority="high"/><span aria-hidden="true" class="expand"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11" stroke="currentColor" fill="none" stroke-width="2"/></svg></span></span>
+ <span class="legend"><strong>Etched diaphragm</strong><small>COMSOL</small></span>
 </a>
+<a data-kind="i" data-file="sensitivity" href="../../art/sensitivity.webp" aria-label="Enlarge Sensitivity">
+ <span class="frame"><img alt="Sensitivity" src="../../art/sensitivity.webp" decoding="async"/><span aria-hidden="true" class="expand"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11" stroke="currentColor" fill="none" stroke-width="2"/></svg></span></span>
+ <span class="legend"><strong>Sensitivity</strong><small>Voltage vs pressure</small></span>
+</a>
+<a data-kind="i" data-file="response" href="../../art/response.webp" aria-label="Enlarge Nonlinearity">
+ <span class="frame"><img alt="Nonlinearity" src="../../art/response.webp" loading="lazy" decoding="async"/><span aria-hidden="true" class="expand"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11" stroke="currentColor" fill="none" stroke-width="2"/></svg></span></span>
+ <span class="legend"><strong>Nonlinearity</strong><small>Response</small></span>
+</a>
+<a data-kind="i" data-file="layout" href="../../art/layout.webp" aria-label="Enlarge Resistor layout">
+ <span class="frame"><img alt="Resistor layout" src="../../art/layout.webp" loading="lazy" decoding="async"/><span aria-hidden="true" class="expand"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11" stroke="currentColor" fill="none" stroke-width="2"/></svg></span></span>
+ <span class="legend"><strong>Resistor layout</strong><small>Top view</small></span>
+</a>
+<a data-kind="i" data-file="potential" href="../../art/potential.webp" aria-label="Enlarge Electric potential">
+ <span class="frame"><img alt="Electric potential" src="../../art/potential.webp" loading="lazy" decoding="async"/><span aria-hidden="true" class="expand"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11" stroke="currentColor" fill="none" stroke-width="2"/></svg></span></span>
+ <span class="legend"><strong>Electric potential</strong><small>Volume</small></span>
+</a>
+<a data-kind="i" data-file="stress" href="../../art/stress.webp" aria-label="Enlarge von Mises stress">
+ <span class="frame"><img alt="von Mises stress" src="../../art/stress.webp" loading="lazy" decoding="async"/><span aria-hidden="true" class="expand"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11" stroke="currentColor" fill="none" stroke-width="2"/></svg></span></span>
+ <span class="legend"><strong>von Mises stress</strong><small>Line scan</small></span>
+</a>
+</section>
+<section aria-labelledby="study-heading" class="process details">
 <div><h2 id="study-heading">How does pressure become an electrical signal?</h2><ol><li><strong>Silicon diaphragm</strong><p>I built a finite element model in COMSOL to study how a silicon diaphragm bends under pressure.</p></li><li><strong>Piezoresistors</strong><p>I examined the stress in the diaphragm and how resistor placement affects the voltage response.</p></li><li><strong>Simulation checks</strong><p>I varied mesh density and silicon assumptions, then compared one case with another simulation. Hardware testing remains open.</p></li></ol></div></section>
 
 </article>
@@ -61,7 +85,7 @@
 </div>
 <div class="display"></div>
 </dialog>
-<script defer="" src="../../viewer.js"></script>
+
 <dialog aria-labelledby="panel-name" id="project-panel">
 <div class="panel-head"><h2 id="panel-name">Projects</h2><button aria-label="Close projects" class="panel-x" type="button">×</button></div>
 <div aria-label="Filter projects" class="panel-filters" role="group"><button aria-pressed="true" data-category="all" type="button">All</button><button aria-pressed="false" data-category="vision" type="button">Computer vision</button><button aria-pressed="false" data-category="robotics" type="button">Robotics</button><button aria-pressed="false" data-category="simulation" type="button">Simulation</button><button aria-pressed="false" data-category="engineering" type="button">Engineering</button></div>

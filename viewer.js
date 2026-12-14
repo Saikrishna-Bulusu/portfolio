@@ -15,7 +15,7 @@
   }
   const viewer=document.querySelector('.viewer')
   if (!viewer || !viewer.showModal) return
-  const views=[...document.querySelectorAll('.miniature')]
+  const views=[...document.querySelectorAll('.project-visuals a[data-kind], .miniature')]
   const pane=viewer.querySelector('.display')
   const label=viewer.querySelector('.viewer-name')
   const adjacent=viewer.querySelector('.browse')
@@ -35,6 +35,7 @@
     const el=document.createElement(video?'video':'img')
     if(video){
       el.controls=true
+      el.muted=true
       el.playsInline=true
       el.poster=item.querySelector('img').src
       el.setAttribute('aria-label',title)
@@ -42,8 +43,6 @@
       el.alt=title
       if(item.dataset.kind==='i'){
         el.className='inspect'
-
-
         el.onload=()=>el.style.setProperty('--detail-size',Math.max(540,el.naturalWidth)+'px')
         el.addEventListener('click',()=>pane.classList.toggle('enlarged'))
       }

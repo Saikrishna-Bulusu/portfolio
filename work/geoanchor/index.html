@@ -10,6 +10,8 @@
 <meta content="I use recorded footage from a drone’s downward camera to locate it on a map and measure the error." name="description"/>
 <title>GeoAnchor | Saikrishna Bulusu</title>
 <link href="../../style.css" rel="stylesheet"/>
+<link rel="stylesheet" href="../../project-media.css"/>
+<script defer src="../../viewer.js?v=proof1"></script>
 </head>
 <body class="inner">
 <a class="skip" href="#main">Skip to content</a>
@@ -47,11 +49,25 @@
 <div><p class="ticket">Visual localization</p><h1>GeoAnchor</h1></div>
 <p class="abstract">I use recorded footage from a drone’s downward camera to locate it on a map and measure the error.</p>
 </div>
-<section aria-labelledby="study-heading" class="process">
-<a aria-label="Enlarge the GeoAnchor exhibit" class="miniature" data-kind="i" href="../../art/geoanchor-stand.webp">
-<img alt="GeoAnchor · Exhibition model" height="1840" src="../../art/geoanchor-stand.webp" width="1600"/>
-<span>Exhibition model <b aria-hidden="true">⤢</b></span>
+<section class="project-visuals" aria-label="Project media">
+<a data-kind="v" data-file="flight" href="../../art/flight.webm" aria-label="Play Recorded flight · downward camera">
+ <span class="frame"><img alt="Recorded flight · downward camera" src="../../art/flight.webp" fetchpriority="high"/><span aria-hidden="true" class="expand play"><svg viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z" fill="currentColor"/></svg></span></span>
+ <span class="legend"><strong>Recorded flight · downward camera</strong><small>15 s</small></span>
 </a>
+<a data-kind="v" data-file="chase" href="../../art/chase.webm" aria-label="Play Gazebo simulation">
+ <span class="frame"><img alt="Gazebo simulation" src="../../art/chase.webp" decoding="async"/><span aria-hidden="true" class="expand play"><svg viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z" fill="currentColor"/></svg></span></span>
+ <span class="legend"><strong>Gazebo simulation</strong><small>20 s</small></span>
+</a>
+<a data-kind="i" data-file="curve" href="../../art/curve.webp" aria-label="Enlarge Localization success by error threshold">
+ <span class="frame"><img alt="Localization success by error threshold" src="../../art/curve.webp" loading="lazy" decoding="async"/><span aria-hidden="true" class="expand"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11" stroke="currentColor" fill="none" stroke-width="2"/></svg></span></span>
+ <span class="legend"><strong>Localization success by error threshold</strong><small>Evaluation</small></span>
+</a>
+<a data-kind="i" data-file="monitor" href="../../art/monitor.webp" aria-label="Enlarge Matching dashboard">
+ <span class="frame"><img alt="Matching dashboard" src="../../art/monitor.webp" loading="lazy" decoding="async"/><span aria-hidden="true" class="expand"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11" stroke="currentColor" fill="none" stroke-width="2"/></svg></span></span>
+ <span class="legend"><strong>Matching dashboard</strong><small>Run charts</small></span>
+</a>
+</section>
+<section aria-labelledby="study-heading" class="process details">
 <div><h2 id="study-heading">Where was the camera?</h2><ol><li><strong>Recorded frames</strong><p>I started with the view straight down from a drone during a recorded flight.</p></li><li><strong>Map matching</strong><p>I matched the camera view to a reference map to estimate the location of each frame.</p></li><li><strong>Error measurement</strong><p>I checked how often the estimate fell within different error thresholds. The evaluation ran offline.</p></li></ol></div></section>
 </article>
 <dialog aria-label="Project viewer" class="viewer">
@@ -60,7 +76,7 @@
 </div>
 <div class="display"></div>
 </dialog>
-<script defer="" src="../../viewer.js"></script>
+
 <dialog aria-labelledby="panel-name" id="project-panel">
 <div class="panel-head"><h2 id="panel-name">Projects</h2><button aria-label="Close projects" class="panel-x" type="button">×</button></div>
 <div aria-label="Filter projects" class="panel-filters" role="group"><button aria-pressed="true" data-category="all" type="button">All</button><button aria-pressed="false" data-category="vision" type="button">Computer vision</button><button aria-pressed="false" data-category="robotics" type="button">Robotics</button><button aria-pressed="false" data-category="simulation" type="button">Simulation</button><button aria-pressed="false" data-category="engineering" type="button">Engineering</button></div>

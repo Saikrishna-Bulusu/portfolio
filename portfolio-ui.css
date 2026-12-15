@@ -1,20 +1,19 @@
 /* The same contact controls, credits and navigation on every project. */
 body{--deep:#122f48;--mist:#eff6f9;--edge:#b4c8d3;--link:#1d5067}
 body:has(dialog[open]){overflow:hidden}
-.write-message,#see-map,.signoff button,#mail,.open-desk,#credits button{-webkit-tap-highlight-color:rgba(35,82,99,.09)}
+#see-map,.signoff button,#mail,.open-desk,#credits button{-webkit-tap-highlight-color:rgba(35,82,99,.09)}
 .intro-words .pitchline{max-width:42ch;margin-inline:auto;text-wrap:balance}
 .intro-words .meet{gap:clamp(14px,2.2vw,30px);margin-top:clamp(10px,2vh,24px)}
 .intro-words .meet a{font-size:clamp(14px,1.18vw,18px);line-height:1.2;min-height:40px}
 .intro-words .meet a span{color:#476378}
-.intro-words a.write-message,.compose-actions #mail{
+.compose-actions #mail{
  display:inline-flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;
  padding:0 22px;border-radius:30px;background:#fffdf7;color:#132f44;
  font-weight:600;font-size:16px;letter-spacing:-.02em;line-height:1.25;
  min-height:48px;border:1px solid #31526847;box-shadow:0 4px 13px #1c374610
 }
-.write-message svg,#mail svg{height:19px;width:19px;flex:none}
-.intro-words .write-message{margin:clamp(9px,2.2vh,24px) auto 0}
-.intro-words .write-message:hover,.compose-actions #mail:hover{background:#e8f2f6;border-color:#678b9d;text-decoration:none}
+#mail svg{height:19px;width:19px;flex:none}
+.compose-actions #mail:hover{background:#e8f2f6;border-color:#678b9d;text-decoration:none}
 #info:has(#contact){width:min(545px,94vw);overflow:auto;max-height:94svh}
 #contact.popup{width:min(545px,94vw);padding:clamp(23px,4.3vw,44px);background:#fffef9}
 #contact h2{font-size:clamp(29px,3vw,39px);line-height:1.08;margin:4px 0 14px;letter-spacing:-.05em}
@@ -30,14 +29,12 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:520px){
  .intro-words .meet{gap:4.1vw}
  .intro-words .meet a{font-size:clamp(12.5px,3.55vw,15px)}
- .intro-words a.write-message{font-size:15px;min-height:44px;margin-top:10px}
  #contact .recipient{gap:1px 14px}
  #contact .compose-actions{gap:4px 14px}
  #contact .compose-actions a{font-size:14px;padding-inline:12px}
 }
 @media(max-height:570px){
  .intro-words .meet{margin-top:3px}
- .intro-words a.write-message{min-height:37px;margin-top:2px;font-size:14px}
  .arrival .onward{font-size:14px;bottom:2%}
  .arrival .intro-words{padding-top:0}
 }
@@ -156,3 +153,71 @@ body footer.signoff{width:100%;padding:clamp(30px,3.8vw,60px) max(5.5vw,calc((10
 .credit-body h3{margin:23px 0 8px;font-size:20px;letter-spacing:-.025em}
 .credit-body :is(p,pre){font:400 15px/1.5 Arial,sans-serif;color:#365063;white-space:pre-wrap;overflow-wrap:anywhere;letter-spacing:0;margin:0}
 .credit-body a{text-decoration:underline;text-underline-offset:3px}
+/* Keep the project description and title together. */
+.folio .intro-line{display:block;margin:0 0 clamp(24px,2.5vw,40px)}
+.folio .intro-line .ticket{color:#3c5a6c;letter-spacing:.005em}
+.folio .intro-line .ticket:before{display:none}
+.folio .intro-line h1{margin:9px 0 0 -.042em;text-wrap:balance}
+.folio .intro-line .abstract{width:auto;max-width:64ch;line-height:1.42;letter-spacing:-.023em;font-weight:400;color:#314e60;font-size:clamp(17px,1.5vw,22px);margin:14px 0 0;padding:0;text-wrap:pretty}
+.folio.energy .intro-line h1{max-width:24ch}
+.folio .process li:before{color:#2b6572}
+.folio .process li{border-top-color:#beccd3}
+.folio .process h2{letter-spacing:-.046em}
+.folio .project-visuals a:hover .expand{background:#21566a}
+@media(min-width:990px){
+ .folio.energy .intro-line h1{max-width:none;font-size:min(4.72vw,65px)}
+}
+@media(max-width:640px){
+ .folio .intro-line .abstract{margin-top:10px;line-height:1.4}
+ .folio .intro-line{margin-bottom:22px}
+ .folio.energy .intro-line h1{font-size:clamp(31px,8.6vw,42px)}
+}
+.tombstone .build-story{display:grid;grid-template-columns:minmax(0,16fr) minmax(0,9fr);gap:clamp(16px,2.4vw,32px)}
+.build-story figure{margin:0;min-width:0}
+.build-story figure a,.build-story .frame{display:block}
+.build-story figure img{width:100%;height:auto}
+.build-story figcaption{position:relative;padding:19px 0 8px 22px;display:block;text-transform:none;font:400 16px/1.35 var(--display);letter-spacing:0}
+.build-story figcaption:after{content:"";position:absolute;left:4.5px;top:0;height:calc(19px + .48em);border-left:1px solid #b3c6ca;z-index:0}
+.build-story figcaption:before{content:"";position:absolute;left:1px;top:calc(19px + .48em);z-index:1;width:8px;height:8px;border-radius:50%;background:#237371}
+.build-story figure+figure figcaption:before{background:#be552e}
+.build-story figcaption strong{display:block;font-size:clamp(19px,1.65vw,25px);letter-spacing:-.035em;line-height:1.16}
+.build-story figcaption p{font-size:clamp(16px,1.26vw,19px);line-height:1.45;letter-spacing:-.018em;max-width:48ch;margin:7px 0 0;color:#314b5e;text-wrap:pretty}
+@media(min-width:701px){
+ .tombstone .build-story{grid-template-rows:auto auto;row-gap:0}
+ .build-story figure{display:grid;grid-row:span 2;grid-template-rows:subgrid}
+ .build-story figure>a{grid-row:2}
+ .build-story figcaption{grid-row:1;padding:0 0 22px 22px}
+ .build-story figcaption:before{top:.5em}
+ .build-story figcaption:after{top:calc(.5em + 2px);height:auto;bottom:0}
+}
+@media(max-width:700px){
+ .tombstone .build-story{grid-template-columns:1fr;gap:24px}
+ .build-story figcaption{padding-top:14px}
+ .build-story figcaption:before{top:21px}
+ .build-story figcaption:after{height:21px}
+}
+.folio.energy .project-visuals{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,34px) clamp(9px,2.1vw,28px)}
+.folio.energy .project-visuals a[data-file]{grid-column:auto;width:100%}
+.folio.energy .project-visuals a:first-child{grid-column:1/-1}
+.folio.energy .project-visuals a:not(:first-child) .legend small{display:none}
+.folio.energy .frame img{display:block;width:100%;height:auto}
+.folio.energy .project-visuals a:not(:first-child){align-self:stretch;grid-template-rows:auto 1fr;align-items:start}
+.folio.energy .project-visuals a:not(:first-child) .legend{align-self:end}
+.folio.energy .project-visuals a:not(:first-child) .frame{display:flex;align-items:center;justify-content:center}
+@media(max-width:640px){
+ .folio.energy .project-visuals a:not(:first-child) .expand{width:22px;height:22px;right:4px;bottom:4px}
+ .folio.energy .project-visuals a:not(:first-child) .expand svg{width:13px}
+ .folio.energy .project-visuals a:not(:first-child) .legend{font-size:clamp(12px,3.2vw,14px)}
+ .folio.energy .frame{border-radius:8px}
+}
+.folio.cvm .project-visuals{display:block}
+.cvm .replay-label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;font-size:clamp(14px,1.25vw,17px);line-height:1.35}
+#toggle-replay{border:1px solid #bbcbd3;background:none;color:#153d51;font:500 14px/1.2 Arial,sans-serif;cursor:pointer;border-radius:9px;min-height:40px;padding:8px 13px}
+#toggle-replay:hover{background:#e6eff3}
+#window-map[data-segment="cycle"] #towns text{stroke:#fff;stroke-width:8}
+#window-map[data-segment="cycle"] .trail-base{stroke-width:10}
+#window-map[data-segment="cycle"] .trail{stroke-width:4.5}
+#window-map[data-segment="cycle"] #bike{filter:drop-shadow(0px 2px 3px #fff)}
+#window-map[data-segment="cycle"] ~ .leg-name{padding:11px 21px;background:#fffcf4f5;box-shadow:0 2px 18px #1730411a;border-radius:14px;text-align:center;border:1px solid #c5c5bf}
+#window-map[data-segment="cycle"] ~ .leg-name:after{content:"Map of Pilani · Vijay Sankar & Soumya Venkatesan";display:block;letter-spacing:0;font-size:clamp(10px,1vw,13px);color:#35576a;margin-top:5px;font-weight:500}
+@media(max-width:430px){#window-map[data-segment="cycle"] ~ .leg-name{padding-inline:12px}}

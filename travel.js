@@ -41,6 +41,7 @@
    if(!target||!info.showModal)return
    info.setAttribute('aria-labelledby',target.id+'-title')
    target.querySelector('h2').id=target.id+'-title'
+   if(info.firstElementChild && info.firstElementChild!==target) $('.extras').append(info.firstElementChild)
    info.append(target)
    info.showModal()
    if(target.id==='contact')target.querySelector('textarea').focus({preventScroll:true})
@@ -48,12 +49,12 @@
  panels.forEach(panel=>{
     panel.querySelector('.dismiss').onclick=e=>{if(info.open){e.preventDefault();info.close()}}
  })
- all('.meet a[href^="#"],.write-message').forEach(a=>a.onclick=e=>{
+ all('.meet a[href^="#"]').forEach(a=>a.onclick=e=>{
     if(!info.showModal||e.ctrlKey||e.metaKey)return
     e.preventDefault();details($(a.hash))
  })
  info.onclick=e=>{if(e.target===info)info.close()}
- info.onclose=()=>{if(info.firstElementChild)$('.extras').append(info.firstElementChild)}
+ info.onclose=()=>{if(!info.open && info.firstElementChild)$('.extras').append(info.firstElementChild)}
  function deepLink(){
    if(!['#about','#contact'].includes(location.hash)||info.open)return
    const key=location.hash
@@ -362,14 +363,21 @@
  }
  function bike(t){
     const v=ramp(t,0,.12)*(1-ramp(t,.78,.94))
-    if(leg('cycle','BITS Pilani → CSIR–CEERI','bike',[...campus,91,0],v)){
-      const a=[W*.76,H*.54],b=[W*.24,H*.46]
-      point('BITS Pilani',a,0,37);point('CEERI',b,0,37)
-      track('M'+fmt(a)+' C'+fmt([W*.64,H*.36])+' '+fmt([W*.60,H*.68])+' '+fmt([W*.49,H*.51])+' S'+fmt([W*.33,H*.58])+' '+fmt(b))
+    const changed=leg('cycle','BITS Pilani → CSIR–CEERI','bike',[...campus,91,0],v)
+    // Register the cycling route to the landmarks on the illustrated map.
+    const k=Math.max(W/1080,H/714,Math.min(W/269,H/286))
+    const left=Math.min(0,Math.max(W-1080*k,W*.5-148*k))
+    const top=Math.min(0,Math.max(H-714*k,H*.51-360*k))
+    const pos=(x,y)=>[left+x*k,top+y*k]
+    if(changed){
+      const a=pos(204,424),b=pos(71,317)
+      point('BITS Pilani',a,0,46);point('CEERI',b,0,-59)
+      track('M'+fmt(a)+' C'+[pos(193,394),pos(195,367),pos(187,345)].map(fmt).join(' ')+
+        ' S'+fmt(pos(152,337))+' '+fmt(pos(134,344))+' Q'+fmt(pos(104,354))+' '+fmt(b))
     }
-    local.setAttribute('transform',offset(W*.5,H*.5)+' scale('+Math.min(W/702,H/608)+') '+offset(-450,-315))
-    local.style.opacity=String(ramp(t,0,.25)*(1-ramp(t,.83,1)))
-    move(ramp(t,.09,.80),v,false,true)
+    local.setAttribute('transform',offset(left,top)+' scale('+k+')')
+    local.style.opacity=String(ramp(t,0,.16)*(1-ramp(t,.84,1)))
+    move(ramp(t,.1,.78),v,false,true)
     pop(1,W*.5,ramp(t,.79,.99))
  }
  function ocean(t){

@@ -12,7 +12,9 @@
 <link href="../../style.css" rel="stylesheet"/>
 <link rel="stylesheet" href="../../project-media.css"/>
 <script defer src="../../viewer.js?v=proof1"></script>
-<link rel="stylesheet" href="../../portfolio-ui.css?v=1"/>
+<link rel="stylesheet" href="../../portfolio-ui.css?v=work2"/>
+<link rel="stylesheet" href="bridge.css"/>
+<script defer src="sensor.js"></script>
 </head>
 <body class="inner">
 <a class="skip" href="#main">Skip to content</a>
@@ -50,6 +52,42 @@
 <div><p class="ticket">CSIR–CEERI · COMSOL</p><h1>Piezoresistive pressure sensor</h1></div>
 <p class="abstract">I designed and simulated a silicon pressure sensor for an autonomous underwater vehicle.</p>
 </div>
+<section class="bridge" aria-labelledby="bridge-title">
+  <div class="bridge-diagram">
+    <div class="bridge-stage">
+      <canvas hidden aria-label="Four horizontal piezoresistors on a silicon diaphragm. The upper right pad is the supply, the lower left is ground, and the other two pads measure the output. Blue shows low deflection and red shows maximum deflection. Drag to tilt the model." role="img"></canvas>
+      <svg class="bridge-plan" viewBox="-7 -5.8 14 11.6" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wheatstone bridge in top view">
+        <rect x="-5.2" y="-5.2" width="10.4" height="10.4" fill="#213c56" rx=".12"/>
+        <rect x="-3.68" y="-3.68" width="7.36" height="7.36" fill="#1649ab"/>
+        <image class="bridge-field" x="-3.68" y="-3.68" width="7.36" height="7.36"/>
+        <path data-wires d="M-4.42 -4.42 L-0.55 -4.42 L-0.55 -3.33 M0.55 -3.33 L0.55 -4.42 L4.42 -4.42 M4.42 -4.42 L4.42 -0.52 L2.27 -0.52 L2.27 0.04 L2.58 0.04 M3.49 0.04 L4.42 0.04 L4.42 4.42 M-4.42 4.42 L-0.55 4.42 L-0.55 3.33 M0.55 3.33 L0.55 4.42 L4.42 4.42 M-4.42 -4.42 L-4.42 -0.52 L-2.27 -0.52 L-2.27 0.04 L-2.58 0.04 M-3.49 0.04 L-4.42 0.04 L-4.42 4.42" stroke="#f7cd6a" stroke-width=".124" stroke-linejoin="round" fill="none"/>
+        <path data-resistors d="M-0.55 -3.33 L0.55 -3.33 M2.58 0.04 L3.49 0.04 M-0.55 3.33 L0.55 3.33 M-2.58 0.04 L-3.49 0.04" stroke="#df8144" stroke-width=".29" stroke-linecap="square"/>
+        <path data-pads d="M-4.42 -4.42h.0001 M4.42 -4.42h.0001 M-4.42 4.42h.0001 M4.42 4.42h.0001" stroke="#f7cd6a" stroke-width=".69" stroke-linecap="square"/>
+      </svg>
+      <span class="pin" data-pin="a">V<sub>out</sub>+</span>
+      <span class="pin" data-pin="supply">V<sub>in</sub></span>
+      <span class="pin" data-pin="ground">GND</span>
+      <span class="pin" data-pin="b">V<sub>out</sub>−</span>
+    </div>
+    <div class="bridge-caption">
+      <span class="bridge-key" aria-label="Relative deflection from blue at zero to red at the maximum modelled at 3 MPa">Deflection <span>Low</span><i aria-hidden="true"></i><span>High</span></span>
+      <button type="button" class="bridge-view" hidden>
+      <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 9a6 6 0 1 0-1.7 5.2M12 9h4.4V4.6"/></svg>
+      <span>Top view</span>
+      </button>
+    </div>
+  </div>
+  <div class="bridge-copy">
+    <h2 id="bridge-title">Wheatstone bridge</h2>
+    <p>Gold traces connect four piezoresistors. As pressure bends the diaphragm, their resistance changes, shifting the voltage between the output pads.</p>
+    <div class="bridge-control">
+      <div><label for="pressure">Pressure</label><output for="pressure" id="pressure-value">2.5 MPa</output></div>
+      <input type="range" id="pressure" min="0" max="3" step="0.1" value="2.5" aria-label="Pressure in megapascals"/>
+      <div><span id="output-label">Bridge output</span><output id="bridge-voltage" for="pressure" aria-labelledby="output-label">≈ 0.73 V</output></div>
+    </div>
+    <p class="bridge-note">Colours show relative deflection. Bending is exaggerated. Voltage is estimated from the sensitivity plot.</p>
+  </div>
+</section>
 <section class="project-visuals" aria-label="Project media">
 <a data-kind="i" data-file="silicon" href="../../art/silicon.webp" aria-label="Enlarge Etched diaphragm">
  <span class="frame"><img width="1078" height="920" alt="Etched diaphragm" src="../../art/silicon.webp" fetchpriority="high"/><span aria-hidden="true" class="expand"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11" stroke="currentColor" fill="none" stroke-width="2"/></svg></span></span>
@@ -127,6 +165,27 @@
 <form method="dialog" class="credit-bar"><button autofocus type="submit"><span aria-hidden="true">←</span> Back to portfolio</button><button type="submit" aria-label="Close credits">×</button></form>
 <div class="credit-body" tabindex="0"><h2 id="credit-heading">Credits &amp; licences</h2>
 <h3>Maps</h3><p><cite>Map of Pilani</cite> by Vijay Sankar and Soumya Venkatesan. World map outlines from <a href="https://www.naturalearthdata.com/" rel="noopener noreferrer" target="_blank">Natural Earth ↗</a>.</p>
+<h3>Three.js · pressure sensor</h3><pre>The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.</pre>
 <h3>X500 model</h3><pre>BSD 3-Clause License
 
 Copyright (c) 2022, Rudis Laboratories

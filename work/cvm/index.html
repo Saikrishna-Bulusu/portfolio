@@ -12,7 +12,8 @@
 <link href="../../style.css" rel="stylesheet"/>
 <link rel="stylesheet" href="../../project-media.css"/>
 <script defer src="../../viewer.js?v=proof1"></script>
-<link rel="stylesheet" href="../../portfolio-ui.css?v=1"/>
+<link rel="stylesheet" href="../../portfolio-ui.css?v=work2"/>
+<script defer src="loop.js"></script>
 </head>
 <body class="inner">
 <a class="skip" href="#main">Skip to content</a>
@@ -51,10 +52,10 @@
 <p class="abstract">I used the Curvature–Velocity Method to steer a simulated robot around obstacles.</p>
 </div>
 <section class="project-visuals" aria-label="Project media">
-<a data-kind="s" data-file="trajectory" href="../../art/trajectory.svg" aria-label="Play Trajectory through three obstacles">
- <span class="frame"><img width="1120" height="550" alt="Trajectory through three obstacles" src="../../art/trajectory.still.svg" fetchpriority="high"/><span aria-hidden="true" class="expand play"><svg viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z" fill="currentColor"/></svg></span></span>
- <span class="legend"><strong>Trajectory through three obstacles</strong><small>Simulation</small></span>
+<a data-kind="s" data-file="trajectory" href="../../art/trajectory.gif" aria-label="Enlarge the simulated trajectory">
+ <span class="frame"><img width="1120" height="550" alt="Trajectory through three obstacles" src="../../art/trajectory.still.svg" fetchpriority="high"/><span aria-hidden="true" class="expand"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11" stroke="currentColor" fill="none" stroke-width="2"/></svg></span></span>
 </a>
+<div class="replay-label"><strong>Simulated trajectory</strong><button type="button" id="toggle-replay" hidden>Play animation</button></div>
 </section>
 <section aria-labelledby="study-heading" class="process details">
 <div><h2 id="study-heading">Which way can the robot turn?</h2><ol><li><strong>Obstacle avoidance</strong><p>In my Autonomous Mobile Robotics course, I worked with a simulated mobile robot.</p></li><li><strong>Curvature and velocity</strong><p>I used the Curvature–Velocity Method to consider forward speed and turning together.</p></li><li><strong>Trajectory</strong><p>I examined the simulated path around obstacles. It represents a single run.</p></li></ol></div></section>

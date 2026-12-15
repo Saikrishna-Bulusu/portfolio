@@ -46,16 +46,15 @@ body:has(dialog[open]){overflow:hidden}
  #contact #compose-tip{margin:6px 0 9px}
 }
 @media(max-height:385px){.arrival .onward{display:none}}
-/* Pilani panorama. The transparent clock tower uses the same framing as the arrival. */
-#bits .local-intro{position:relative;isolation:isolate;grid-template-columns:36% 33%;background:#fff8e9;min-height:clamp(365px,35vw,570px);padding:4%}
-#bits .local-intro::before{background:linear-gradient(90deg,#fffaf0fa 0%,#fffaf0ed 19%,#fffaf09c 32%,transparent 44%);z-index:-1}
-.campus-scene{position:absolute;inset:0;background:#bcdcea url("art/pilani-sky.svg") center bottom/cover no-repeat;z-index:-2;overflow:hidden;pointer-events:none}
-.pilani .clocktower{display:block;position:absolute;bottom:2.5%;left:50%;height:96%;width:auto;max-width:none;transform:translateX(-51.4%);filter:drop-shadow(5px 8px 4px #2b302d22)}
+/* Pilani banner. Reserve the middle of the frame for the clock tower. */
+#bits .local-intro{position:relative;isolation:isolate;grid-template-columns:36% 33%;background:#fff8e9;min-height:clamp(365px,38vw,585px);padding:4%}
+#bits .local-intro::before{background:linear-gradient(90deg,#fffaf0fc 0%,#fffaf0f5 18%,#fffaf0dc 32%,#fffaf0bb 37%,transparent 46%);z-index:-1}
+#bits .campus-scene{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 26%;z-index:-2;pointer-events:none}
 #bits #see-map{display:block;overflow:hidden;width:100%;transform:rotate(2deg);background:#fff;border:8px solid #fff;border-radius:12px;box-shadow:0 16px 35px #17334330,0 2px 4px #24354220}
 #bits #see-map:hover{transform:rotate(0deg) translateY(-3px)}
 #bits #see-map span{font-size:13px;line-height:1.1;padding:9px 15px;bottom:5px;right:5px;background:#16384c;color:white}
 #bits .story p:not(.eyeline){max-width:32ch;text-wrap:pretty}
-#bits .story h4{line-height:1.3}
+#bits .story h4{line-height:1.3;text-wrap:balance}
 #print{width:min(96vw,1378px,calc(143svh - 160px));max-width:96vw;height:fit-content;max-height:96svh;padding:54px 14px 14px;background:white;overflow:hidden;margin:auto}
 #print[open]{display:flex;flex-direction:column;align-items:center}
 #print div{max-height:calc(95svh - 125px);max-width:min(92vw,1350px);width:100%;height:fit-content;min-height:0}
@@ -76,11 +75,9 @@ body:has(dialog[open]){overflow:hidden}
  #bits .local-intro::before{display:none}
  #bits .story{padding:25px 6% 14px;margin:0}
  #bits .story p:not(.eyeline){max-width:45ch}
- #bits .campus-scene{position:relative;inset:auto;z-index:0;overflow:hidden;width:100%;height:clamp(260px,73vw,345px)}
- #bits .clocktower{left:30%;height:93%;bottom:4%;width:auto;max-width:none}
- #bits #see-map{position:absolute;right:4.5%;bottom:clamp(58px,16vw,86px);width:48%;border-width:4px;border-radius:7px;max-width:none}
+ #bits .campus-scene{position:relative;inset:auto;z-index:0;height:clamp(264px,78vw,365px);object-position:76% 35%;mask-image:linear-gradient(transparent,#000 12%)}
+ #bits #see-map{position:absolute;right:4.5%;bottom:clamp(16px,5vw,26px);width:40%;border-width:4px;border-radius:7px;max-width:180px}
  #bits #see-map span{font-size:11px;padding:6px 10px;bottom:2px;right:2px}
- #bits .campus-scene{background-position:calc(50% - 20vw) bottom}
 }
 /* Single inline action with an arrow, aligned with the source link. */
 .desk .actions,#exhibition .exhibit .project-actions{gap:clamp(14px,1.8vw,26px);align-items:center}

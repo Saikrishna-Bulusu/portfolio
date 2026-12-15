@@ -12,6 +12,7 @@
 <link href="../../style.css" rel="stylesheet"/>
 <link rel="stylesheet" href="../../project-media.css"/>
 <script defer src="../../viewer.js?v=proof1"></script>
+<link rel="stylesheet" href="../../portfolio-ui.css?v=1"/>
 </head>
 <body class="inner">
 <a class="skip" href="#main">Skip to content</a>
@@ -43,7 +44,7 @@
 <article class="folio hover" id="project-hover">
 <div class="folio-nav" data-directory="geoanchor" data-gallery="iot" data-table="hover">
 <a href="../../index.html#at-hover"><span aria-hidden="true">←</span> Back to gallery</a>
-<div><a href="../tombstone/index.html?from=bits">Next project <span aria-hidden="true">→</span></a></div>
+<div><a class="git" href="https://github.com/dlangreiter/alloy-hackathon-2026" aria-label="Three-motor hover · GitHub (access required)" title="Private repository · GitHub access required" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><a href="../tombstone/index.html?from=bits">Next project <span aria-hidden="true">→</span></a></div>
 </div>
 <div class="intro-line">
 <div><p class="ticket">Team 65 · Alloy Robotics Hackathon</p><h1>Three-motor hover</h1></div>
@@ -88,11 +89,53 @@
 <img alt="" decoding="async" height="124" loading="lazy" src="../../art/hover-card.webp" width="108"/>
 <span><small>Alloy Robotics</small>Three-motor hover</span></a></div>
 </dialog>
-<script defer="" src="../../panel.js"></script>
+<script defer="" src="../../panel.js?v=gallery3"></script>
 </main>
-<footer>
-<span>© Saikrishna Bulusu  ·  <a href="../../X500-LICENSE.txt">X500 licence</a>  ·  Map outlines by Natural Earth</span>
-<a href="#main">Back to top <span aria-hidden="true">↑</span></a>
+<footer class="signoff">
+ <div class="signature"><a class="sig-home" href="../../index.html#route"><svg aria-hidden="true" class="stamp" fill="none" viewBox="0 0 46 46">
+<g stroke="currentColor" stroke-width="5.6" transform="rotate(-28 23 23)">
+<path d="M41 10H16a6.5 6.5 0 0 0 0 13h14a6.5 6.5 0 0 1 0 13H5"></path>
+<path d="M35 16.5H17M11 29.5H29" stroke-width="2.4"></path>
+</g>
+</svg><span>Saikrishna Bulusu</span></a>
+ <a class="sig-mail" href="mailto:saikbulusu@gmail.com">saikbulusu@gmail.com <span aria-hidden="true">↗</span></a></div>
+ <div class="end-links"><button type="button" aria-haspopup="dialog" aria-controls="credits">Credits &amp; licences</button>
+ <a href="#main" class="back-up">Back to top <span aria-hidden="true">↑</span></a></div>
 </footer>
+<dialog id="credits" aria-labelledby="credit-heading">
+<form method="dialog" class="credit-bar"><button autofocus type="submit"><span aria-hidden="true">←</span> Back to portfolio</button><button type="submit" aria-label="Close credits">×</button></form>
+<div class="credit-body" tabindex="0"><h2 id="credit-heading">Credits &amp; licences</h2>
+<h3>Maps</h3><p><cite>Map of Pilani</cite> by Vijay Sankar and Soumya Venkatesan. World map outlines from <a href="https://www.naturalearthdata.com/" rel="noopener noreferrer" target="_blank">Natural Earth ↗</a>.</p>
+<h3>X500 model</h3><pre>BSD 3-Clause License
+
+Copyright (c) 2022, Rudis Laboratories
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS &quot;AS IS&quot;
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre></div>
+</dialog>
+<script defer src="../../portfolio-ui.js?v=1"></script>
 </body>
 </html>

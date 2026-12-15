@@ -22,11 +22,19 @@
    e.preventDefault()
 
    map.showModal()
+   $('#map-image').loading='eager'
  }
  $('#print button').onclick=()=>map.close()
  map.onclick=e=>{if(e.target===map)map.close()}
- $('#print img').onclick=e=>e.target.classList.toggle('actual')
- map.onclose=()=>$('#print img').classList.remove('actual')
+ const mapImage=$('#map-image'),zoom=$('.map-zoom')
+ function zoomMap(on){
+   mapImage.classList.toggle('actual',on)
+   zoom.setAttribute('aria-pressed',String(on))
+   zoom.textContent=on?'Fit map':'Zoom in'
+   if(!on)mapImage.parentElement.scrollTo(0,0)
+ }
+ mapImage.onclick=zoom.onclick=()=>zoomMap(!mapImage.classList.contains('actual'))
+ map.onclose=()=>zoomMap(false)
  const info=$('#info')
  const panels=all('.popup')
  function details(target){
@@ -35,11 +43,12 @@
    target.querySelector('h2').id=target.id+'-title'
    info.append(target)
    info.showModal()
+   if(target.id==='contact')target.querySelector('textarea').focus({preventScroll:true})
  }
  panels.forEach(panel=>{
     panel.querySelector('.dismiss').onclick=e=>{if(info.open){e.preventDefault();info.close()}}
  })
- all('.meet a[href^="#"]').forEach(a=>a.onclick=e=>{
+ all('.meet a[href^="#"],.write-message').forEach(a=>a.onclick=e=>{
     if(!info.showModal||e.ctrlKey||e.metaKey)return
     e.preventDefault();details($(a.hash))
  })

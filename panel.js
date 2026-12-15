@@ -57,7 +57,6 @@
  const img=viewer.querySelector('img'),video=viewer.querySelector('video'),box=img.parentElement
  const photos=[...document.querySelectorAll('[data-photo]')]
  const [dismiss,zoom,back,next]=viewer.querySelectorAll('button')
- const file=viewer.querySelector('a')
  let index=-1
  function reset(){
     video.oncanplay=null
@@ -90,13 +89,11 @@
     img.src=a.href
     viewer.setAttribute('aria-label',img.alt)
     back.hidden=next.hidden=index<0
-    file.hidden=index>=0
     if(index<0){
-      file.href=a.dataset.webm
       video.setAttribute('aria-label',img.alt)
       if(video.canPlayType('video/webm; codecs="vp9"')){
         video.poster=a.href
-        video.src=file.href
+        video.src=a.dataset.webm
         video.oncanplay=()=>{
           if(!viewer.open||img.classList.contains('zoom'))return
           video.oncanplay=null
@@ -124,7 +121,7 @@
  img.onclick=video.onclick=zoom.onclick=toggle
  video.onerror=()=>{video.hidden=true;img.hidden=false}
  viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
- viewer.onclose=()=>{reset();img.removeAttribute('src');file.removeAttribute('href')}
+ viewer.onclose=()=>{reset();img.removeAttribute('src')}
  viewer.onkeydown=e=>{
    if(index<0||!['ArrowLeft','ArrowRight'].includes(e.key)||img.classList.contains('zoom'))return
    e.preventDefault()

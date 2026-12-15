@@ -10,6 +10,7 @@
 <meta content="Robotics and computer vision research from BITS Pilani to Sydney." name="description"/>
 <title>Robotics &amp; computer vision | Saikrishna Bulusu</title>
 <link href="style.css?v=exhibit2" rel="stylesheet"/>
+<link rel="stylesheet" href="portfolio-ui.css?v=1"/>
 </head>
 <body class="passport">
 <a class="skip" href="#main">Skip to content</a>
@@ -93,8 +94,9 @@
 <a href="https://github.com/Saikrishna-Bulusu" rel="noopener noreferrer" target="_blank">GitHub <span>↗</span></a>
 <a href="https://www.linkedin.com/in/saikrishna-bulusu/" rel="noopener noreferrer" target="_blank">LinkedIn <span>↗</span></a>
 
+<a href="mailto:saikbulusu@gmail.com" class="inline-email">Email <span aria-hidden="true">↗</span></a>
 </div>
-
+<a class="write-message" href="#contact" aria-haspopup="dialog"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><rect x="2.5" y="4.7" width="19" height="14.6" rx="3"/><path d="m3.4 6.4 8.6 6.5 8.6-6.5"/></svg>Write me a message</a>
 </div>
 <a class="onward" href="#south"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2v19M4 13l8 8 8-8"/></svg>Scroll to travel</a>
 </section>
@@ -104,8 +106,8 @@
 <div class="story"><p class="eyeline">Pilani · India</p><h2 id="bits-title">BITS Pilani</h2>
 <h4>Undergraduate Researcher · IoT Lab</h4><p>I worked with Prof. Vinay Chamola on quadcopters, hexacopters and octocopters, including electrical routing and power distribution.</p></div>
 <div class="paperpair">
-<img class="towerpic" src="art/campus.svg" width="820" height="320" alt="The BITS clock tower and arcades, illustrated for the energy dashboard">
-<a href="art/pilani.svg" id="see-map" title="Enlarge the illustrated map of Pilani"><img alt="Bicycle route from BITS Pilani to CSIR–CEERI" height="1355" src="art/pilani.svg" width="2048"/><span>Open map ↗</span></a>
+<div class="campus-scene" aria-hidden="true"><img class="clocktower" src="art/bits.webp?v=exhibit2" width="2016" height="1568" alt=""/></div>
+<a href="art/pilani.webp" id="see-map" aria-label="Open Map of Pilani" aria-haspopup="dialog"><img src="art/pilani.webp" alt="Illustrated map of Pilani" width="2048" height="1355" loading="lazy"/><span>Open map ↗</span></a>
 </div>
 </div>
 <div class="desks"><span aria-hidden="true" class="table-anchor" id="at-tombstone"></span><span aria-hidden="true" class="table-anchor" id="at-energy"></span><span aria-hidden="true" class="table-anchor" id="at-cvm"></span><span aria-hidden="true" class="table-anchor" id="at-cifar"></span><span aria-hidden="true" class="table-anchor" id="at-iot"></span><div aria-label="BITS Pilani exhibition" class="curved" role="group">
@@ -116,7 +118,7 @@
 <p class="eyeline">BITS Pilani · Chassis &amp; CAD</p>
 <h3>Tombstone</h3>
 <p class="summary">I helped build the chassis with the team and designed the internal mounts for 3D printing.</p>
-<div class="actions"><a aria-label="View Project · Tombstone" class="open-desk" href="work/tombstone/index.html?from=bits" id="visit-tombstone">View Project <span aria-hidden="true">→</span></a></div>
+<div class="actions"><a aria-label="View Project · Tombstone" class="open-desk" href="work/tombstone/index.html?from=bits" id="visit-tombstone">View Project <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
 </div>
 </article><article class="desk" data-key="energy">
 <div class="model"><img alt="" draggable="false" height="644" decoding="async" src="art/energy-card.webp" width="560"/></div>
@@ -124,7 +126,7 @@
 <p class="eyeline">BITS Pilani · Dashboard &amp; mobile app</p>
 <h3>BITS Digital Energy Monitoring System</h3>
 <p class="summary">I built the dashboard and mobile app for tracking electricity use at BITS Pilani.</p>
-<div class="actions"><a aria-label="View Project · BITS Digital Energy Monitoring System" class="open-desk" href="work/energy/index.html?from=bits" id="visit-energy">View Project <span aria-hidden="true">→</span></a></div>
+<div class="actions"><a aria-label="View Project · BITS Digital Energy Monitoring System" class="open-desk" href="work/energy/index.html?from=bits" id="visit-energy">View Project <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="proof" href="https://github.com/Saikrishna-Bulusu/f367-campus-energy-monitoring" aria-label="BITS Digital Energy Monitoring System · GitHub (access required)" title="Private repository · GitHub access required" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
 </div>
 </article><article class="desk" data-key="cvm">
 <div class="model"><img alt="" draggable="false" height="644" decoding="async" src="art/cvm-card.webp" width="560"/></div>
@@ -132,7 +134,7 @@
 <p class="eyeline">BITS Pilani · Autonomous Mobile Robotics course</p>
 <h3>CVM-Nav</h3>
 <p class="summary">I used the Curvature–Velocity Method to steer a simulated robot around obstacles.</p>
-<div class="actions"><a aria-label="View Project · CVM-Nav" class="open-desk" href="work/cvm/index.html?from=bits" id="visit-cvm">View Project <span aria-hidden="true">→</span></a></div>
+<div class="actions"><a aria-label="View Project · CVM-Nav" class="open-desk" href="work/cvm/index.html?from=bits" id="visit-cvm">View Project <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="proof" href="https://github.com/Saikrishna-Bulusu/cvm-nav-turtlebot3" aria-label="CVM-Nav · GitHub (access required)" title="Private repository · GitHub access required" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
 </div>
 </article><article class="desk" data-key="cifar" data-static="">
 <div class="model"><img alt="" draggable="false" height="644" decoding="async" src="art/cifar-card.webp" width="560"/></div>
@@ -140,7 +142,7 @@
 <p class="eyeline">BITS Pilani · Digital Image Processing course</p>
 <h3>Image restoration</h3>
 <p class="summary">I reconstructed missing regions in CIFAR‑10 images and explored how to repair damage in paintings.</p>
-<div class="actions"><a aria-label="View Project · Image restoration" class="open-desk" href="work/cifar/index.html?from=bits" id="visit-cifar">View Project <span aria-hidden="true">→</span></a></div>
+<div class="actions"><a aria-label="View Project · Image restoration" class="open-desk" href="work/cifar/index.html?from=bits" id="visit-cifar">View Project <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="proof" href="https://github.com/Saikrishna-Bulusu/dip-cifar10-context-encoder" aria-label="Image restoration · GitHub (access required)" title="Private repository · GitHub access required" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
 </div>
 </article><article class="desk" data-key="iot">
 <div class="model"><img alt="" draggable="false" height="644" decoding="async" src="art/iot-card.webp" width="560"/></div>
@@ -148,7 +150,7 @@
 <p class="eyeline">BITS Pilani · Undergraduate research</p>
 <h3>IoT Lab</h3>
 <p class="summary">I worked with Prof. Vinay Chamola on quadcopters, hexacopters and octocopters, including electrical routing and power distribution.</p>
-<div class="actions"><a aria-label="View Project · IoT Lab" class="open-desk" href="work/iot/index.html?from=bits" id="visit-iot">View Project <span aria-hidden="true">→</span></a></div>
+<div class="actions"><a aria-label="View Project · IoT Lab" class="open-desk" href="work/iot/index.html?from=bits" id="visit-iot">View Project <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
 </div>
 </article></div>
 <div class="rail">
@@ -175,7 +177,7 @@
 <p class="eyeline">CSIR–CEERI · COMSOL simulation</p>
 <h3>Piezoresistive pressure sensor</h3>
 <p class="summary">I designed and simulated a silicon pressure sensor for an autonomous underwater vehicle.</p>
-<div class="actions"><a aria-label="View Project · Piezoresistive pressure sensor" class="open-desk" href="work/ceeri/index.html?from=ceeri" id="visit-ceeri">View Project <span aria-hidden="true">→</span></a></div>
+<div class="actions"><a aria-label="View Project · Piezoresistive pressure sensor" class="open-desk" href="work/ceeri/index.html?from=ceeri" id="visit-ceeri">View Project <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
 </div>
 </article></div>
 <div class="rail">
@@ -203,7 +205,7 @@
 <p class="eyeline">UTS · Visual localization</p>
 <h3>GeoAnchor</h3>
 <p class="summary">I use recorded footage from a drone’s downward camera to locate it on a map and measure the error.</p>
-<div class="actions"><a aria-label="View Project · GeoAnchor" class="open-desk" href="work/geoanchor/index.html?from=uts" id="visit-geoanchor">View Project <span aria-hidden="true">→</span></a><a aria-label="GeoAnchor · GitHub" class="proof" href="https://github.com/Saikrishna-Bulusu/GeoAnchor" rel="noopener noreferrer" target="_blank" title="View public repository">GitHub ↗</a></div>
+<div class="actions"><a aria-label="View Project · GeoAnchor" class="open-desk" href="work/geoanchor/index.html?from=uts" id="visit-geoanchor">View Project <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a aria-label="GeoAnchor · GitHub" class="proof" href="https://github.com/Saikrishna-Bulusu/GeoAnchor" rel="noopener noreferrer" target="_blank" title="View public repository">GitHub ↗</a></div>
 </div>
 </article><article class="desk" data-key="landing">
 <div class="model"><img alt="" draggable="false" height="644" decoding="async" src="art/landing-card.webp" width="560"/></div>
@@ -211,7 +213,7 @@
 <p class="eyeline">UTS · Reinforcement learning</p>
 <h3>RL Drone Landing</h3>
 <p class="summary">I compared two landing policies in the same simulated yard under 18 m/s wind.</p>
-<div class="actions"><a aria-label="View Project · RL Drone Landing" class="open-desk" href="work/landing/index.html?from=uts" id="visit-landing">View Project <span aria-hidden="true">→</span></a><a aria-label="RL Drone Landing · GitHub" class="proof" href="https://github.com/Saikrishna-Bulusu/rl-landing" rel="noopener noreferrer" target="_blank" title="View public repository">GitHub ↗</a></div>
+<div class="actions"><a aria-label="View Project · RL Drone Landing" class="open-desk" href="work/landing/index.html?from=uts" id="visit-landing">View Project <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a aria-label="RL Drone Landing · GitHub" class="proof" href="https://github.com/Saikrishna-Bulusu/rl-landing" rel="noopener noreferrer" target="_blank" title="View public repository">GitHub ↗</a></div>
 </div>
 </article><article class="desk" data-key="fusion" data-static="">
 <div class="model"><img alt="" draggable="false" height="644" decoding="async" src="art/fusion-card.webp" width="560"/></div>
@@ -219,7 +221,7 @@
 <p class="eyeline">UTS · State estimation · C++</p>
 <h3>Sensor Fusion</h3>
 <p class="summary">I combined GPS, gyroscope and LiDAR readings in a Kalman filter to estimate a vehicle’s motion.</p>
-<div class="actions"><a aria-label="View Project · Sensor Fusion" class="open-desk" href="work/fusion/index.html?from=uts" id="visit-fusion">View Project <span aria-hidden="true">→</span></a></div>
+<div class="actions"><a aria-label="View Project · Sensor Fusion" class="open-desk" href="work/fusion/index.html?from=uts" id="visit-fusion">View Project <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
 </div>
 </article></div>
 <div class="rail">
@@ -239,7 +241,7 @@
 <p class="eyeline">Alloy Robotics Hackathon · Team 65</p>
 <h3>Three-motor hover</h3>
 <p class="summary">With Team 65, I explored how a quadcopter could stay airborne on three motors. Our simulation compares two recoveries after a motor stops.</p>
-<div class="actions"><a aria-label="View Project · Three-motor hover" class="open-desk" href="work/hover/index.html?from=more" id="visit-hover">View Project <span aria-hidden="true">→</span></a></div>
+<div class="actions"><a aria-label="View Project · Three-motor hover" class="open-desk" href="work/hover/index.html?from=more" id="visit-hover">View Project <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="proof" href="https://github.com/dlangreiter/alloy-hackathon-2026" aria-label="Three-motor hover · GitHub (access required)" title="Private repository · GitHub access required" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
 </div>
 </article></div>
 <div class="rail">
@@ -274,12 +276,17 @@
   <button type="button" aria-pressed="false">Zoom in</button>
   <button data-skip type="button" aria-label="Previous photo">←</button>
   <button data-skip type="button" aria-label="Next photo">→</button>
-  <a hidden target="_blank" rel="noopener noreferrer">WebM ↗</a>
+
  </nav>
 </dialog>
 </section>
 </div>
-<dialog id="print"><button aria-label="Close map">×</button><div tabindex="0"><img alt="Bicycle route from BITS Pilani to CSIR–CEERI" loading="lazy" src="art/pilani.svg"/></div><p>Pilani  ·  BITS to CSIR–CEERI by bicycle  ·  Schematic</p></dialog>
+<dialog id="print" aria-label="Map of Pilani">
+<button type="button" aria-label="Close map" autofocus>×</button>
+<div tabindex="0"><img id="map-image" src="art/pilani.webp" loading="lazy" alt="Hand-drawn landmarks around BITS Pilani and CSIR–CEERI" width="2048" height="1355"/></div>
+<p><cite>Map of Pilani</cite> by Vijay Sankar and Soumya Venkatesan</p>
+<button class="map-zoom" type="button" aria-pressed="false">Zoom in</button>
+</dialog>
 <section aria-label="Robotics skills" class="skills" id="skills" tabindex="-1">
 <div class="wheel-art">
 <div class="wheel-port">
@@ -296,13 +303,19 @@
 <p>At BITS Pilani I worked on the wiring that powers research drones. In Sydney, I’m asking how a drone can find its place on a map with just a view of the rooftops below.</p>
 <a class="visit" data-panel="" href="projects/index.html">Explore projects →</a>
 </section>
-<section class="popup" id="contact"><a aria-label="Close" class="dismiss" href="#route">×</a>
-<h2>Get in touch.</h2><p>Have a question about one of my projects? Send me a message on LinkedIn.</p>
-<a class="visit" href="https://www.linkedin.com/in/saikrishna-bulusu/" rel="noopener noreferrer" target="_blank">Message me on LinkedIn ↗</a></section>
+<section class="popup" id="contact"><a aria-label="Close contact" class="dismiss" href="#route">×</a>
+<h2>Write me a message</h2>
+<div class="recipient"><a class="direct" href="mailto:saikbulusu@gmail.com">saikbulusu@gmail.com</a><button type="button" id="copy-address">Copy address</button></div>
+<label for="note">Message</label>
+<textarea id="note" rows="5" maxlength="1400" autocomplete="off" placeholder="Hi Sai, I’d like to talk about…" aria-describedby="compose-tip"></textarea>
+<p id="compose-tip">Review and send your draft in your email app.</p>
+<div class="compose-actions"><a id="mail" href="mailto:saikbulusu@gmail.com"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><rect x="2.5" y="4.7" width="19" height="14.6" rx="3"/><path d="m3.4 6.4 8.6 6.5 8.6-6.5"/></svg>Open email app</a><button type="button" id="copy-message">Copy message</button></div>
+<p role="status" id="mail-status"></p>
+</section>
 </aside>
 <dialog id="info"></dialog>
 <script defer="" src="room.js"></script>
-<script defer="" src="travel.js"></script>
+<script defer="" src="travel.js?v=campus2"></script>
 <script defer="" src="wheel.js"></script>
 <dialog aria-labelledby="panel-name" id="project-panel">
 <div class="panel-head"><h2 id="panel-name">Projects</h2><button aria-label="Close projects" class="panel-x" type="button">×</button></div>
@@ -327,11 +340,53 @@
 <img alt="" decoding="async" height="124" loading="lazy" src="art/hover-card.webp" width="108"/>
 <span><small>Alloy Robotics</small>Three-motor hover</span></a></div>
 </dialog>
-<script defer="" src="panel.js?v=exhibit2"></script>
+<script defer="" src="panel.js?v=gallery3"></script>
 </main>
-<footer>
-<span>© Saikrishna Bulusu  ·  <a href="X500-LICENSE.txt">X500 licence</a>  ·  Map outlines by Natural Earth</span>
-<a href="#main">Back to top <span aria-hidden="true">↑</span></a>
+<footer class="signoff">
+ <div class="signature"><a class="sig-home" href="index.html#route"><svg aria-hidden="true" class="stamp" fill="none" viewBox="0 0 46 46">
+<g stroke="currentColor" stroke-width="5.6" transform="rotate(-28 23 23)">
+<path d="M41 10H16a6.5 6.5 0 0 0 0 13h14a6.5 6.5 0 0 1 0 13H5"></path>
+<path d="M35 16.5H17M11 29.5H29" stroke-width="2.4"></path>
+</g>
+</svg><span>Saikrishna Bulusu</span></a>
+ <a class="sig-mail" href="mailto:saikbulusu@gmail.com">saikbulusu@gmail.com <span aria-hidden="true">↗</span></a></div>
+ <div class="end-links"><button type="button" aria-haspopup="dialog" aria-controls="credits">Credits &amp; licences</button>
+ <a href="#main" class="back-up">Back to top <span aria-hidden="true">↑</span></a></div>
 </footer>
+<dialog id="credits" aria-labelledby="credit-heading">
+<form method="dialog" class="credit-bar"><button autofocus type="submit"><span aria-hidden="true">←</span> Back to portfolio</button><button type="submit" aria-label="Close credits">×</button></form>
+<div class="credit-body" tabindex="0"><h2 id="credit-heading">Credits &amp; licences</h2>
+<h3>Maps</h3><p><cite>Map of Pilani</cite> by Vijay Sankar and Soumya Venkatesan. World map outlines from <a href="https://www.naturalearthdata.com/" rel="noopener noreferrer" target="_blank">Natural Earth ↗</a>.</p>
+<h3>X500 model</h3><pre>BSD 3-Clause License
+
+Copyright (c) 2022, Rudis Laboratories
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS &quot;AS IS&quot;
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre></div>
+</dialog>
+<script defer src="portfolio-ui.js?v=1"></script>
 </body>
 </html>

@@ -44,7 +44,18 @@
       if(item.dataset.kind==='i'){
         el.className='inspect'
         el.onload=()=>el.style.setProperty('--detail-size',Math.max(540,el.naturalWidth)+'px')
-        el.addEventListener('click',()=>pane.classList.toggle('enlarged'))
+        el.setAttribute('role','button')
+        el.tabIndex=0
+        el.setAttribute('aria-pressed','false')
+        function zoom(){
+          const on=pane.classList.toggle('enlarged')
+          el.setAttribute('aria-pressed',String(on))
+          pane.scrollTo(on?(pane.scrollWidth-pane.clientWidth)/2:0,on?(pane.scrollHeight-pane.clientHeight)/2:0)
+        }
+        el.addEventListener('click',zoom)
+        el.addEventListener('keydown',e=>{
+          if(e.key==='Enter'||e.key===' '){e.preventDefault();zoom()}
+        })
       }
     }
     pane.classList.remove('enlarged')
@@ -65,6 +76,7 @@
   viewer.querySelector('.after').onclick=()=>show(index+1)
   viewer.querySelector('.close').onclick=()=>viewer.close()
   viewer.onclose=()=>{
+    if(viewer.open)return
     release()
     document.documentElement.classList.remove('inspecting')
   }

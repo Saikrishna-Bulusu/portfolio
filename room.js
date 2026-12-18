@@ -9,6 +9,7 @@ function exhibitionImage(model) {
   let sharpen, animate, pending, loadingStill
   const swap=next=>{
     if(next===displayed||!next.naturalWidth)return
+    model.classList.remove('media-wait','media-error')
     displayed.replaceWith(next)
     displayed=next
   }
@@ -66,7 +67,7 @@ function exhibitionImage(model) {
     }
     swap(still)
 
-    sharpen=setTimeout(sharpenStill,110)
+    sharpen=setTimeout(sharpenStill,60)
     if(!moving)return
     animate=setTimeout(function startLoop(){
       if(document.hidden||generation!==id)return
@@ -268,6 +269,7 @@ const tableCamera=(()=>{
   function cancel(){
     if(!active)return
     const {frame,timer,overlay,pic}=active
+    active.link.classList.remove("approaching")
     active=null
     cancelAnimationFrame(frame)
     clearTimeout(timer)
@@ -280,21 +282,37 @@ const tableCamera=(()=>{
     try{if(location.hash!==hash)history.replaceState(null,'',hash)}catch{}
     if(still.matches||!pic||!pic.clientWidth||active){
       cancel()
-      if(!event)location.assign(link.href)
+      if(!event){ dispatchEvent(new Event("project-navigation")); location.assign(link.href) }
       return
     }
     const atlas=preload(key)
+    // Start fetching the destination in parallel with the table animation.
+    if (!navigator.connection?.saveData && link.origin===location.origin && !link.dataset.primed) {
+      const hint=document.createElement('link')
+      hint.rel='prefetch'
+      hint.as='document'
+      hint.href=link.href
+      document.head.append(hint)
+      link.dataset.primed='yes'
+    }
     event?.preventDefault()
-    const job=active={pic}
+    const job=active={pic,link}
+    link.classList.add('approaching')
     function finish(){
-      if(active!==job)return
-      cancel()
+      if(active!==job || job.departing)return
+      job.departing=true
+      clearTimeout(job.timer)
+      cancelAnimationFrame(job.frame)
+      job.overlay?.classList.add('departing')
+      if(job.overlay)job.overlay.setAttribute('aria-label','Opening project')
+      job.timer=setTimeout(cancel,7500)
+      dispatchEvent(new Event('project-navigation'))
       location.assign(link.href)
     }
 
-    job.timer=setTimeout(finish,850)
+    job.timer=setTimeout(finish,185)
     atlas.ready.then(ready=>{
-      if(active!==job)return
+      if(active!==job||job.departing)return
       if(!ready||still.matches||document.hidden)return finish()
       const r=pic.getBoundingClientRect()
       const orbit=document.createElement('canvas')
@@ -320,15 +338,15 @@ const tableCamera=(()=>{
       const started=performance.now()
       let previous=-1
       clearTimeout(job.timer)
-      job.timer=setTimeout(finish,1300)
+      job.timer=setTimeout(finish,800)
       function update(now){
         if(active!==job)return
         const elapsed=Math.max(0,now-started)
-        if(elapsed>=1050||still.matches)return finish()
-        const p=clamp(elapsed/775)
+        if(elapsed>=680||still.matches)return finish()
+        const p=clamp(elapsed/505)
         const n=Math.round(29*p)
         const move=ease(clamp(p*1.26))
-        const dive=ease(clamp((elapsed-595)/425))
+        const dive=ease(clamp((elapsed-376)/288))
         const size=blend(r.width,middle,move)*Math.pow(large/middle,dive)
         const x=blend(fromX,W*.5,move),y=blend(fromY,H*.5,move)
         if(n!==previous){
@@ -337,7 +355,7 @@ const tableCamera=(()=>{
           previous=n
           orbit.dataset.frame=String(n)
         }
-        mat.style.opacity=String(ease(clamp(elapsed/400)))
+        mat.style.opacity=String(ease(clamp(elapsed/240)))
         orbit.style.transform='translate3d('+(x-size/2)+'px,'+(y-size*.575)+'px,0) scale('+size/600+')'
         job.frame=requestAnimationFrame(update)
       }

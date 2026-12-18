@@ -13,7 +13,7 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)')
   if (!ctx || !last || !window.ResizeObserver) return
   let w, h, tablet, step, active = -1, camera = 0, requested = 0, frame = 0
-  let settle, geometry, onFloor = true, idle = true
+  let lastPaint=0, settle, geometry, onFloor = true, idle = true
   const clamp = (x, lo=0, hi=1) => Math.max(lo,Math.min(hi,x))
   const blend = (a,b,x) => a+(b-a)*x
   const room=p=>paintHall(ctx,w,h,geometry,tablet,p)
@@ -54,7 +54,7 @@
   const warm=i=>tableCamera.preload(posters[i].dataset.key)
   function sync(){
     const animated=active>=0&&!still.matches&&!posters[active].hasAttribute('data-static')
-    const run=animated&&!paused&&onFloor&&!document.hidden
+    const run=animated&&!paused&&onFloor&&!document.hidden&&!document.querySelector('dialog[open]')
     toggle.hidden=!animated
     toggle.title=paused?'Play models':'Pause models'
     toggle.setAttribute('aria-label',toggle.title)
@@ -64,6 +64,9 @@
   toggle.onclick=()=>{paused=!paused;sync()}
   still.addEventListener('change',()=>{paused=still.matches;sync()})
   document.addEventListener('visibilitychange',sync)
+  for(const modal of document.querySelectorAll('dialog')){
+    new MutationObserver(sync).observe(modal,{attributes:true,attributeFilter:['open']})
+  }
   function select(n){
     if(n===active)return
     const focus=active>=0 && copy[active].contains(document.activeElement)
@@ -90,8 +93,12 @@
     const target=idle || still.matches ? Math.round(requested) :
       Math.floor(requested) + part*part*(3-2*part)
     const delta=target-camera
-    camera=Math.abs(delta)<.003 || still.matches || Math.abs(delta)>1.2 ? target : camera+delta*.22
-    select(Math.round(camera))
+    const now=performance.now()
+    const dt=Math.max(1,now-lastPaint)
+    lastPaint=now
+    camera=Math.abs(delta)<.003 || still.matches || Math.abs(delta)>1.2 || dt>300 ? target : camera+delta*(1-Math.exp(-dt/67))
+    // A button or slider chooses the destination even when frames arrive late.
+    select(Math.round(Math.abs(requested-Math.round(requested))<.004 ? requested : camera))
     draw(camera)
     if(camera!==target)queue()
   }
@@ -131,7 +138,9 @@
     window.scrollTo(0,floor.offsetTop+n*step)
     requested=n
     idle=true
-    if(Math.abs(n-active)>1)camera=n
+    if(Math.abs(n-camera)>1.2)camera=n
+    lastPaint=performance.now()
+    select(n)
     if(location.hash!=='#show-'+posters[n].dataset.key)history.replaceState(null,'','#show-'+posters[n].dataset.key)
     queue()
   }

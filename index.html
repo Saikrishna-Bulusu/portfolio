@@ -3,6 +3,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
+<script>
+(() => {
+  document.documentElement.classList.add("using-motion")
+  let mode
+  try { mode = localStorage.getItem('sb-portfolio-theme') } catch {}
+  document.documentElement.dataset.theme = ['light','dark'].includes(mode) ? mode :
+    (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+})()
+</script>
+<script defer src="motion.js?v=2"></script>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 
 <meta content="off" http-equiv="x-dns-prefetch-control"/>
@@ -11,6 +21,7 @@
 <title>Robotics &amp; computer vision | Saikrishna Bulusu</title>
 <link href="style.css?v=exhibit2" rel="stylesheet"/>
 <link rel="stylesheet" href="portfolio-ui.css?v=pilani-clock-1"/>
+<link rel="stylesheet" href="motion.css?v=2"/>
 </head>
 <body class="passport">
 <a class="skip" href="#main">Skip to content</a>
@@ -26,7 +37,15 @@
 <nav aria-label="Journey stops" class="itinerary">
 <a href="#bits">BITS<span> Pilani</span></a><i></i><a href="#ceeri"><span>CSIR–</span>CEERI</a><i></i><a href="#uts">Sydney</a><i></i><a href="#honours">Awards</a><i></i><a href="#skills">Skills</a>
 </nav>
-<a aria-label="All projects" class="shortcut" href="projects/index.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M1 1h7.5v7.5H1zM11.5 1H19v7.5h-7.5zM1 11.5h7.5V19H1zM11.5 11.5H19V19h-7.5z"/></svg>Projects</a>
+<div class="head-tools"><a aria-label="All projects" class="shortcut" title="Projects" href="projects/index.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M1 1h7.5v7.5H1zM11.5 1H19v7.5h-7.5zM1 11.5h7.5V19H1zM11.5 11.5H19V19h-7.5z"/></svg><span>Projects</span></a>
+<button type="button" class="light-switch" aria-label="Dark mode" role="switch" aria-checked="false" hidden>
+  <span class="switch-rail" aria-hidden="true"><span class="switch-thumb">
+  <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <g class="sun"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></g>
+    <path class="moon" d="M20.9 14.1A9.1 9.1 0 0 1 9.9 3.1a9.1 9.1 0 1 0 11 11Z"/>
+  </svg>
+  </span></span>
+</button></div>
 </header>
 <main id="main" tabindex="-1">
 <div aria-hidden="true" class="inflight">
@@ -63,7 +82,7 @@
         <path d="M-620 38Q120 213 165 305T282 352M622 307Q700 228 779 332T1389 482" fill="none" stroke="#fff" stroke-width="15"/>
         <text x="131" y="183" class="state">RAJASTHAN</text><text x="496" y="505" class="state">HARYANA</text>
       </g>
-      <g class="street"><rect width="1080" height="714" fill="#fffdf6"/><image href="art/pilani.webp" width="1080" height="714" preserveAspectRatio="none" opacity=".48"/></g>
+      <g class="street"><rect width="1080" height="714" fill="#fffdf6"/><image data-ride-src="art/pilani.webp" width="1080" height="714" preserveAspectRatio="none" opacity=".48"/></g>
     </g>
      <g id="route-overlay" visibility="hidden">
       <path class="trail-base" stroke="white" opacity=".88" stroke-width="6" fill="none" stroke-linecap="round"/>
@@ -87,7 +106,7 @@
 <section aria-labelledby="saint" class="arrival" id="route">
 <div class="intro-words">
 <p class="eyeline">Robotics &amp; computer vision</p>
-<h1 id="saint">Saikrishna Bulusu<span>.</span></h1>
+<h1 id="saint" aria-label="Saikrishna Bulusu">Saikrishna Bulusu<span>.</span></h1>
 <p class="pitchline">I study how drones find their way without GPS and learn to land.</p>
 <div class="meet">
 <a href="#about">About me</a>
@@ -106,14 +125,14 @@
 <div class="story"><p class="eyeline">Pilani · India</p><h2 id="bits-title">BITS Pilani</h2>
 <h4>Undergraduate Researcher · IoT Lab</h4><p>I worked with Prof. Vinay Chamola on quadcopters, hexacopters and octocopters, including electrical routing and power distribution.</p></div>
 <div class="paperpair">
-<img class="campus-scene" src="art/pilani-banner.png" width="1672" height="941" alt="The BITS Pilani clock tower seen from the palm-lined campus path" loading="eager" decoding="async"/>
+<img fetchpriority="low" class="campus-scene" src="art/pilani-banner.png" width="1672" height="941" alt="The BITS Pilani clock tower seen from the palm-lined campus path" loading="eager" decoding="async"/>
 <a href="art/pilani.webp" id="see-map" aria-label="Open Map of Pilani" aria-haspopup="dialog"><img src="art/pilani.webp" alt="Illustrated map of Pilani" width="2048" height="1355" loading="lazy"/><span>Open map <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" style="display:inline-block;vertical-align:-.04em;width:.85em;height:.85em"><path d="M2 10L10 2M2.5 2H10V9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 </div>
 </div>
 <div class="desks"><span aria-hidden="true" class="table-anchor" id="at-tombstone"></span><span aria-hidden="true" class="table-anchor" id="at-energy"></span><span aria-hidden="true" class="table-anchor" id="at-cvm"></span><span aria-hidden="true" class="table-anchor" id="at-cifar"></span><span aria-hidden="true" class="table-anchor" id="at-iot"></span><div aria-label="BITS Pilani exhibition" class="curved" role="group">
 <canvas aria-hidden="true" class="room"></canvas>
 <div class="station"><article class="desk" data-key="tombstone" data-static="">
-<div class="model"><img alt="" draggable="false" height="644" decoding="async" src="art/tombstone-card.webp?v=exhibit2" width="560"/></div>
+<div class="model"><img alt="" draggable="false" fetchpriority="low" height="644" decoding="async" src="art/tombstone-card.webp?v=exhibit2" width="560"/></div>
 <div class="placard">
 <p class="eyeline">BITS Pilani · Chassis &amp; CAD</p>
 <h3>Tombstone</h3>
@@ -121,7 +140,7 @@
 <div class="actions"><a aria-label="View Project · Tombstone" class="open-desk" href="work/tombstone/index.html?from=bits" id="visit-tombstone">View Project <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
 </div>
 </article><article class="desk" data-key="energy">
-<div class="model"><img alt="" draggable="false" height="644" decoding="async" src="art/energy-card.webp" width="560"/></div>
+<div class="model"><img alt="" draggable="false" fetchpriority="low" height="644" decoding="async" src="art/energy-card.webp" width="560"/></div>
 <div class="placard">
 <p class="eyeline">BITS Pilani · Dashboard &amp; mobile app</p>
 <h3>BITS Digital Energy Monitoring System</h3>
@@ -129,7 +148,7 @@
 <div class="actions"><a aria-label="View Project · BITS Digital Energy Monitoring System" class="open-desk" href="work/energy/index.html?from=bits" id="visit-energy">View Project <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="proof" href="https://github.com/Saikrishna-Bulusu/f367-campus-energy-monitoring" aria-label="BITS Digital Energy Monitoring System · GitHub (access required)" title="Private repository · GitHub access required" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
 </div>
 </article><article class="desk" data-key="cvm">
-<div class="model"><img alt="" draggable="false" height="644" decoding="async" src="art/cvm-card.webp" width="560"/></div>
+<div class="model"><img alt="" draggable="false" fetchpriority="low" height="644" decoding="async" src="art/cvm-card.webp" width="560"/></div>
 <div class="placard">
 <p class="eyeline">BITS Pilani · Autonomous Mobile Robotics course</p>
 <h3>CVM-Nav</h3>
@@ -137,7 +156,7 @@
 <div class="actions"><a aria-label="View Project · CVM-Nav" class="open-desk" href="work/cvm/index.html?from=bits" id="visit-cvm">View Project <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="proof" href="https://github.com/Saikrishna-Bulusu/cvm-nav-turtlebot3" aria-label="CVM-Nav · GitHub (access required)" title="Private repository · GitHub access required" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
 </div>
 </article><article class="desk" data-key="cifar" data-static="">
-<div class="model"><img alt="" draggable="false" height="644" decoding="async" src="art/cifar-card.webp" width="560"/></div>
+<div class="model"><img alt="" draggable="false" fetchpriority="low" height="644" decoding="async" src="art/cifar-card.webp" width="560"/></div>
 <div class="placard">
 <p class="eyeline">BITS Pilani · Digital Image Processing course</p>
 <h3>Image restoration</h3>
@@ -145,7 +164,7 @@
 <div class="actions"><a aria-label="View Project · Image restoration" class="open-desk" href="work/cifar/index.html?from=bits" id="visit-cifar">View Project <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="proof" href="https://github.com/Saikrishna-Bulusu/dip-cifar10-context-encoder" aria-label="Image restoration · GitHub (access required)" title="Private repository · GitHub access required" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
 </div>
 </article><article class="desk" data-key="iot">
-<div class="model"><img alt="" draggable="false" height="644" decoding="async" src="art/iot-card.webp" width="560"/></div>
+<div class="model"><img alt="" draggable="false" fetchpriority="low" height="644" decoding="async" src="art/iot-card.webp" width="560"/></div>
 <div class="placard">
 <p class="eyeline">BITS Pilani · Undergraduate research</p>
 <h3>IoT Lab</h3>
@@ -172,7 +191,7 @@
 <div class="desks"><span aria-hidden="true" class="table-anchor" id="at-ceeri"></span><div aria-label="CSIR–CEERI exhibition" class="curved" role="group">
 <canvas aria-hidden="true" class="room"></canvas>
 <div class="station"><article class="desk" data-key="ceeri" data-static="">
-<div class="model"><img alt="" draggable="false" height="644" decoding="async" src="art/ceeri-card.webp" width="560"/></div>
+<div class="model"><img alt="" draggable="false" fetchpriority="low" height="644" decoding="async" src="art/ceeri-card.webp" width="560"/></div>
 <div class="placard">
 <p class="eyeline">CSIR–CEERI · COMSOL simulation</p>
 <h3>Piezoresistive pressure sensor</h3>
@@ -200,7 +219,7 @@
 <div class="desks"><span aria-hidden="true" class="table-anchor" id="at-geoanchor"></span><span aria-hidden="true" class="table-anchor" id="at-landing"></span><span aria-hidden="true" class="table-anchor" id="at-fusion"></span><div aria-label="University of Technology Sydney exhibition" class="curved" role="group">
 <canvas aria-hidden="true" class="room"></canvas>
 <div class="station"><article class="desk" data-key="geoanchor">
-<div class="model"><img alt="" draggable="false" height="644" decoding="async" src="art/geoanchor-card.webp" width="560"/></div>
+<div class="model"><img alt="" draggable="false" fetchpriority="low" height="644" decoding="async" src="art/geoanchor-card.webp" width="560"/></div>
 <div class="placard">
 <p class="eyeline">UTS · Visual localization</p>
 <h3>GeoAnchor</h3>
@@ -208,7 +227,7 @@
 <div class="actions"><a aria-label="View Project · GeoAnchor" class="open-desk" href="work/geoanchor/index.html?from=uts" id="visit-geoanchor">View Project <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a aria-label="GeoAnchor · GitHub" class="proof" href="https://github.com/Saikrishna-Bulusu/GeoAnchor" rel="noopener noreferrer" target="_blank" title="View public repository">GitHub ↗</a></div>
 </div>
 </article><article class="desk" data-key="landing">
-<div class="model"><img alt="" draggable="false" height="644" decoding="async" src="art/landing-card.webp" width="560"/></div>
+<div class="model"><img alt="" draggable="false" fetchpriority="low" height="644" decoding="async" src="art/landing-card.webp" width="560"/></div>
 <div class="placard">
 <p class="eyeline">UTS · Reinforcement learning</p>
 <h3>RL Drone Landing</h3>
@@ -216,7 +235,7 @@
 <div class="actions"><a aria-label="View Project · RL Drone Landing" class="open-desk" href="work/landing/index.html?from=uts" id="visit-landing">View Project <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a aria-label="RL Drone Landing · GitHub" class="proof" href="https://github.com/Saikrishna-Bulusu/rl-landing" rel="noopener noreferrer" target="_blank" title="View public repository">GitHub ↗</a></div>
 </div>
 </article><article class="desk" data-key="fusion" data-static="">
-<div class="model"><img alt="" draggable="false" height="644" decoding="async" src="art/fusion-card.webp" width="560"/></div>
+<div class="model"><img alt="" draggable="false" fetchpriority="low" height="644" decoding="async" src="art/fusion-card.webp" width="560"/></div>
 <div class="placard">
 <p class="eyeline">UTS · State estimation · C++</p>
 <h3>Sensor Fusion</h3>
@@ -236,7 +255,7 @@
 <section aria-label="Alloy Robotics Hackathon" class="stop standalone" id="more"><div class="desks"><span aria-hidden="true" class="table-anchor" id="at-hover"></span><div aria-label="Alloy Robotics exhibition" class="curved" role="group">
 <canvas aria-hidden="true" class="room"></canvas>
 <div class="station"><article class="desk" data-key="hover">
-<div class="model"><img alt="" draggable="false" height="644" decoding="async" src="art/hover-card.webp" width="560"/></div>
+<div class="model"><img alt="" draggable="false" fetchpriority="low" height="644" decoding="async" src="art/hover-card.webp" width="560"/></div>
 <div class="placard">
 <p class="eyeline">Alloy Robotics Hackathon · Team 65</p>
 <h3>Three-motor hover</h3>
@@ -314,8 +333,8 @@
 </section>
 </aside>
 <dialog id="info"></dialog>
-<script defer="" src="room.js"></script>
-<script defer="" src="travel.js?v=pilani3"></script>
+<script defer="" src="room.js?v=flight2"></script>
+<script defer="" src="travel.js?v=flight2"></script>
 <script defer="" src="wheel.js"></script>
 <dialog aria-labelledby="panel-name" id="project-panel">
 <div class="panel-head"><h2 id="panel-name">Projects</h2><button aria-label="Close projects" class="panel-x" type="button">×</button></div>
@@ -340,7 +359,7 @@
 <img alt="" decoding="async" height="124" loading="lazy" src="art/hover-card.webp" width="108"/>
 <span><small>Alloy Robotics</small>Three-motor hover</span></a></div>
 </dialog>
-<script defer="" src="panel.js?v=gallery3"></script>
+<script defer="" src="panel.js?v=flight2"></script>
 </main>
 <footer class="signoff">
  <div class="signature"><a class="sig-home" href="index.html#route"><svg aria-hidden="true" class="stamp" fill="none" viewBox="0 0 46 46">

@@ -3,6 +3,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
+<script>
+(() => {
+  document.documentElement.classList.add("using-motion")
+  let mode
+  try { mode = localStorage.getItem('sb-portfolio-theme') } catch {}
+  document.documentElement.dataset.theme = ['light','dark'].includes(mode) ? mode :
+    (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+})()
+</script>
+<script defer src="../../motion.js?v=2"></script>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 
 <meta content="off" http-equiv="x-dns-prefetch-control"/>
@@ -11,8 +21,9 @@
 <title>GeoAnchor | Saikrishna Bulusu</title>
 <link href="../../style.css" rel="stylesheet"/>
 <link rel="stylesheet" href="../../project-media.css"/>
-<script defer src="../../viewer.js?v=proof1"></script>
+<script defer src="../../viewer.js?v=proof2"></script>
 <link rel="stylesheet" href="../../portfolio-ui.css?v=work2"/>
+<link rel="stylesheet" href="../../motion.css?v=2"/>
 </head>
 <body class="inner">
 <a class="skip" href="#main">Skip to content</a>
@@ -39,6 +50,14 @@
 <a href="../../index.html#contact">Contact</a></div>
 </details>
 </nav>
+<button type="button" class="light-switch" aria-label="Dark mode" role="switch" aria-checked="false" hidden>
+  <span class="switch-rail" aria-hidden="true"><span class="switch-thumb">
+  <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <g class="sun"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></g>
+    <path class="moon" d="M20.9 14.1A9.1 9.1 0 0 1 9.9 3.1a9.1 9.1 0 1 0 11 11Z"/>
+  </svg>
+  </span></span>
+</button>
 </header>
 <main id="main" tabindex="-1">
 <article class="folio geoanchor" id="project-geoanchor">
@@ -101,7 +120,7 @@
 <img alt="" decoding="async" height="124" loading="lazy" src="../../art/hover-card.webp" width="108"/>
 <span><small>Alloy Robotics</small>Three-motor hover</span></a></div>
 </dialog>
-<script defer="" src="../../panel.js?v=gallery3"></script>
+<script defer="" src="../../panel.js?v=flight2"></script>
 </main>
 <footer class="signoff">
  <div class="signature"><a class="sig-home" href="../../index.html#route"><svg aria-hidden="true" class="stamp" fill="none" viewBox="0 0 46 46">

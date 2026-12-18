@@ -29,7 +29,10 @@
     }
  }
  function close(){
-    if(history.state?.projects)history.back()
+    if(history.state?.direct){
+       history.replaceState(null,'',location.pathname+location.search)
+       panel.close()
+    }else if(history.state?.projects)history.back()
     else panel.close()
  }
  panel.oncancel=e=>{e.preventDefault();close()}
@@ -49,6 +52,9 @@
     history.pushState({projects:true,position:scrollY,category:'all'},'','#projects')
     show()
  })
+ if(location.hash==='#projects'&&!history.state?.projects){
+    history.replaceState({projects:true,direct:true,position:scrollY,category:'all'},'')
+ }
  addEventListener('popstate',restore)
  addEventListener('pageshow',restore)
  restore()
@@ -121,7 +127,7 @@
  img.onclick=video.onclick=zoom.onclick=toggle
  video.onerror=()=>{video.hidden=true;img.hidden=false}
  viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
- viewer.onclose=()=>{reset();img.removeAttribute('src')}
+ viewer.onclose=()=>{if(!viewer.open){reset();img.removeAttribute('src')}}
  viewer.onkeydown=e=>{
    if(index<0||!['ArrowLeft','ArrowRight'].includes(e.key)||img.classList.contains('zoom'))return
    e.preventDefault()

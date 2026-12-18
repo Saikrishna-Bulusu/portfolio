@@ -88,13 +88,13 @@
       return m
     })
     const images=stands.map(exhibitionImage)
-    let cam=0,settling=true,stageHeight=0
+    let cam=0,lastPaint=0,settling=true,stageHeight=0
     function motion(){
       const moving=!items[active].hasAttribute('data-static')&&!still.matches
       toggle.hidden=!moving
       toggle.textContent=paused?'▶':'Ⅱ'
       toggle.setAttribute('aria-label',paused?'Play models':'Pause models')
-      const running=visible&&!document.hidden
+      const running=visible&&!document.hidden&&!document.querySelector("dialog[open]")
       images.forEach((show,i)=>show(i===active&&running,moving&&!paused))
     }
     function activate(n){
@@ -135,7 +135,7 @@
       aisle.style.height=headroom+'px'
       if(tablet)stage.style.setProperty('--sign',textHeight+'px')
       const ratio=Math.min(1.4,devicePixelRatio||1,Math.sqrt(1150000/Math.max(1,w*h)))
-      if(ctx){canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);ctx.setTransform(ratio,0,0,ratio,0,0)}
+      geometry.ratio=ratio
       step=Math.round(clamp(stage.clientHeight*.64,300,630))
       const lead=last?Math.round(step*.12):0
       stageHeight=stage.offsetHeight
@@ -160,10 +160,21 @@
       const part=p-Math.floor(p)
       const target=settling||still.matches||force?Math.round(p):Math.floor(p)+ease(part)
       const diff=target-cam
-      cam=force||!shown||still.matches||Math.abs(diff)>1.2||Math.abs(diff)<.002?target:cam+diff*.26
-      if(!tableCamera.busy)activate(Math.round(cam))
+      const now=performance.now()
+      const dt=Math.max(1,now-lastPaint)
+      lastPaint=now
+      cam=force||!shown||still.matches||Math.abs(diff)>1.2||Math.abs(diff)<.002||dt>300?target:cam+diff*(1-Math.exp(-dt/55))
+      if(!tableCamera.busy)activate(Math.round(Math.abs(p-Math.round(p))<.004?p:cam))
       if(shown&&cam!==prevP){
-        if(ctx)paintHall(ctx,w,h,geometry,tablet,cam)
+        if(ctx){
+          const ratio=geometry.ratio
+          const width=Math.round(w*ratio),height=Math.round(h*ratio)
+          if(canvas.width!==width || canvas.height!==height){
+            canvas.width=width;canvas.height=height
+            ctx.setTransform(ratio,0,0,ratio,0,0)
+          }
+          paintHall(ctx,w,h,geometry,tablet,cam)
+        }
         const bend=.054*Math.sin(.65*cam)
         stands.forEach((m,i)=>placeStand(m,i-cam,last-i+1,geometry,bend))
         prevP=cam
@@ -177,6 +188,8 @@
       if(location.hash!==route)history.replaceState(null,'',route)
       scrollTo({top:start+i*step,behavior:'instant'})
       settling=true
+      lastPaint=performance.now()
+      activate(i)
       paint(instant)
     }
     function adjacent(direction){
@@ -228,6 +241,17 @@
  const path=$('.trail-base'),trail=$('.trail'),title=$('.leg-name'),dotted=$('.dotted')
  const farm=$('#farms'),street=$('.street'),intro=$('.intro-words'),hint=$('.onward')
  const plane=new Image(),bank=new Image()
+ const ride=street.querySelector('image[data-ride-src]')
+ function prepareMap(){
+   if(ride && !ride.hasAttribute('href'))ride.setAttribute('href',ride.dataset.rideSrc)
+ }
+ if(ride && 'IntersectionObserver' in window){
+   const approach=new IntersectionObserver(entries=>{
+     if(entries.some(entry=>entry.isIntersecting)){prepareMap();approach.disconnect()}
+   },{rootMargin:'120% 0px'})
+   approach.observe($('#bits'))
+ }else prepareMap()
+ let routeLength=0
  const chennai=[80.27,13.08],blr=[77.59,12.97],delhi=[77.1,28.56],campus=[75.59,28.36],syd=[151.2,-33.87]
  const indian=[78.2,20.5],north=[76.35,28.5]
  const fmt=(p)=>p.map(v=>v.toFixed(2)).join(' ')
@@ -236,6 +260,7 @@
  const size=(a,b,t)=>a*Math.pow(b/a,t)
  const text=(el,str)=>{if(el.textContent!==str)el.textContent=str}
  const NS='http://www.w3.org/2000/svg'
+ let bounds=[]
  let W,H,small,factor,frame=-1,seed='',mid,india,wide,out,ranges,scheduled=false,ready=false
  function between(a,b,t){
     return [blend(a[0],b[0],t),blend(a[1],b[1],t),size(a[2],b[2],t),blend(a[3],b[3],t)]
@@ -257,7 +282,7 @@
  }
  function track(d){
     for(const p of [trail,path,dotted])p.setAttribute('d',d)
-    const L=path.getTotalLength()
+    const L=routeLength=path.getTotalLength()
     trail.setAttribute('stroke-dasharray',L+' '+L)
     return L
  }
@@ -272,7 +297,7 @@
     air.style.filter='drop-shadow(0 '+(17+lift*2)+'px '+(8+lift*.93)+'px #163d5375)'
  }
  function move(u,amount,isAir=false,isCycle=false){
-    const length=path.getTotalLength()
+    const length=routeLength
     const a=path.getPointAtLength(u*length)
     const s=path.getPointAtLength(clamp(u-.009)*length)
     const b=path.getPointAtLength(clamp(u+.009)*length)
@@ -304,6 +329,7 @@
      towns.replaceChildren()
      local.setAttribute('visibility',['car','bike'].includes(mode)?'visible':'hidden')
      farm.style.display=mode==='car'?'':'none'
+     if(mode==='bike')prepareMap()
      street.style.display=mode==='bike'?'':'none'
      car.style.display=mode==='car'?'':'none'
      cycle.style.display=mode==='bike'?'':'none'
@@ -325,7 +351,7 @@
        const cx=small?.93:.907
        track('M'+fmt(a)+' C'+fmt([W*.48,small?H*.12:H*.139])+' '+fmt([cx*W,H*(small?.147:.195)])+' '+fmt([cx*W,H*.50])+' Q'+fmt([cx*W,b[1]*.99])+' '+fmt(b))
     }
-    const u=(small?.239:.358)+.16*ramp(t,0,.16),n=path.getTotalLength()
+    const u=(small?.239:.358)+.16*ramp(t,0,.16),n=routeLength
     const p=path.getPointAtLength(u*n),q=path.getPointAtLength((u+.005)*n)
     trail.setAttribute('stroke-dashoffset',n)
     veil.style.opacity=String(fade)
@@ -410,15 +436,16 @@
        const el=$('#'+id),y=el.getBoundingClientRect().top+scrollY
        return id==='south'?[0,y+el.offsetHeight-H*.65]:[y-H*.29,el.offsetHeight-H*.32]
     })
+    bounds=stops.map(a=>$(a.hash).getBoundingClientRect().top+scrollY)
     draw()
  }
  function draw(){
     scheduled=false
     const y=Math.max(0,scrollY)
-    const current=stops.filter(a=>$(a.hash).getBoundingClientRect().top<H*.46).pop()
+    const current=stops.filter((_,i)=>bounds[i]<y+H*.46).pop()
 
     const [south,b,c]=ranges.map(([start,len])=>clamp((y-start)/len))
-    const roof=$(c>0?'#uts':b>0?'#ceeri':'#bits').getBoundingClientRect().top/H
+    const roof=(bounds[c>0?2:b>0?1:0]-y)/H
     exhibitions.forEach(e=>e.paint())
     if(current!==selectedStop){
       selectedStop?.removeAttribute('aria-current')
@@ -453,7 +480,7 @@
    if(!scheduled){scheduled=true;requestAnimationFrame(draw)}
  }
  function preload(){
-   if(!still.matches&&!bank.src){bank.onload=()=>{ready=true;frame=-1;queue()};bank.src='art/bank.webp'}
+   if(!still.matches&&!bank.src){bank.fetchPriority="low";bank.onload=()=>{ready=true;frame=-1;queue()};bank.src='art/bank.webp'}
  }
 
  plane.onload=()=>{lastScene='';queue()}
@@ -462,6 +489,9 @@
  layout()
  focusDesk()
  preload()
+ for(const modal of all('dialog')){
+   new MutationObserver(()=>exhibitions.forEach(e=>e.motion())).observe(modal,{attributes:true,attributeFilter:['open']})
+ }
  let settled,settleMotion
  addEventListener('scroll',()=>{
     if(!document.querySelector('dialog[open]')){

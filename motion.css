@@ -388,3 +388,27 @@ html.loading-page .focus-frame.departing::after{
 /* Center landscape shots in the enlarged, scrollable viewer. */
 .viewer .display.enlarged{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}
 .viewer .display.enlarged img.inspect{margin:auto;flex:none}
+
+/* The moving exhibits must not become automatic scroll anchors. */
+.desks.mounted, #exhibition.tour, .inflight{overflow-anchor:none}
+@media(max-width:700px){
+  .stand span::before{filter:none;background:radial-gradient(ellipse,#32445842,transparent 70%)}
+}
+
+@media(max-width:700px){
+  .passport.moved>header{backdrop-filter:none;background:#fafbf6}
+  [data-theme=dark] .passport.moved>header{background:#101923}
+}
+
+/* Keep each landmark on a separate layer from the changing map. */
+#arrival-art{position:absolute;top:0;left:0;transform-origin:0 0;will-change:transform}
+#arrival-art[hidden],#arrival-art img[hidden]{display:none}
+#arrival-art img{position:absolute;left:-212px;top:-264px;max-width:none;width:424px;height:330px;object-fit:contain}
+#arrival-art img:last-child{left:-226px;top:-242px;width:452px;height:352px}
+
+#window-map[data-segment=cycle] #local{will-change:opacity}
+
+/* Preserve primary motion on displays with uneven frame delivery. */
+.light-scene .passport.moved>header{backdrop-filter:none}
+.light-scene .room,.light-scene .space canvas{will-change:transform}
+.light-scene .stand span::before{filter:none;background:radial-gradient(ellipse,#32445842,transparent 70%)}

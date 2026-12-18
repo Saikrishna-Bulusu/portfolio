@@ -70,7 +70,7 @@
 
  for(const floor of all('.desks')){
     const stage=floor.querySelector('.curved'),canvas=stage.querySelector('canvas')
-    const ctx=canvas.getContext('2d')
+    const ctx=canvas.getContext('2d',{alpha:false})
     const items=[...floor.querySelectorAll('.desk')],dots=[...floor.querySelectorAll('[data-target]')]
     const last=items.length-1
     const prev=floor.querySelector('.before-desk'),next=floor.querySelector('.after-desk'),toggle=floor.querySelector('.hold')
@@ -88,7 +88,7 @@
       return m
     })
     const images=stands.map(exhibitionImage)
-    let cam=0,lastPaint=0,settling=true,stageHeight=0
+    let cam=0,lastPaint=0,stageHeight=0,held=null
     function motion(){
       const moving=!items[active].hasAttribute('data-static')&&!still.matches
       toggle.hidden=!moving
@@ -134,7 +134,7 @@
       geometry={offsetX:aisle.getBoundingClientRect().left,ground,eye:ground-.483*size,middle:w*(tablet?(last?.422:.50):(h<430?.729:last?.641:.694)),size}
       aisle.style.height=headroom+'px'
       if(tablet)stage.style.setProperty('--sign',textHeight+'px')
-      const ratio=Math.min(1.4,devicePixelRatio||1,Math.sqrt(1150000/Math.max(1,w*h)))
+      const ratio=Math.min(tablet?1.12:1.4,devicePixelRatio||1,Math.sqrt(1150000/Math.max(1,w*h)))
       geometry.ratio=ratio
       step=Math.round(clamp(stage.clientHeight*.64,300,630))
       const lead=last?Math.round(step*.12):0
@@ -153,12 +153,16 @@
       const current='#at-'+key
       if(location.hash!==current)history.replaceState(null,'',current)
     }
+    function fraction(){
+      return held
+    }
+    function restore(p){scrollTo({top:start+p*step,behavior:'instant'})}
     function paint(force=false){
       const p=clamp((scrollY-start)/step,0,last)
+      held=scrollY>=start-step*.24&&scrollY<=end+step*.24 ? p : null
       const shown=scrollY>start-stageHeight*.85&&scrollY<end+stageHeight*.82
       if(shown!==visible){visible=shown;motion()}
-      const part=p-Math.floor(p)
-      const target=settling||still.matches||force?Math.round(p):Math.floor(p)+ease(part)
+      const target=tablePhase(p,still.matches||force)
       const diff=target-cam
       const now=performance.now()
       const dt=Math.max(1,now-lastPaint)
@@ -173,7 +177,7 @@
             canvas.width=width;canvas.height=height
             ctx.setTransform(ratio,0,0,ratio,0,0)
           }
-          paintHall(ctx,w,h,geometry,tablet,cam)
+          paintHall(ctx,w,h,geometry,tablet,cam,lightFrame)
         }
         const bend=.054*Math.sin(.65*cam)
         stands.forEach((m,i)=>placeStand(m,i-cam,last-i+1,geometry,bend))
@@ -181,13 +185,11 @@
       }
       if(cam!==target)queue()
     }
-    function moving(on){settling=!on}
     function jump(n,instant=false){
       const i=clamp(n,0,last)
       const route='#at-'+items[i].dataset.key
       if(location.hash!==route)history.replaceState(null,'',route)
       scrollTo({top:start+i*step,behavior:'instant'})
-      settling=true
       lastPaint=performance.now()
       activate(i)
       paint(instant)
@@ -214,7 +216,7 @@
     if(!last)floor.querySelector('.points').hidden=true
     floor.classList.add('mounted')
     activate(0)
-    exhibitions.push({dimensions,paint,moving,jump,items,arrows,motion,place,remember})
+    exhibitions.push({dimensions,paint,fraction,restore,jump,items,arrows,motion,place,remember})
  }
  function arrange(){exhibitions.forEach(e=>e.dimensions())}
  function focusDesk(){
@@ -243,7 +245,12 @@
  const plane=new Image(),bank=new Image()
  const ride=street.querySelector('image[data-ride-src]')
  function prepareMap(){
-   if(ride && !ride.hasAttribute('href'))ride.setAttribute('href',ride.dataset.rideSrc)
+   if(!ride||ride.hasAttribute('href'))return
+   ride.setAttribute('href',ride.dataset.rideSrc)
+   // The lightbox uses this same map. Decode it during the approach so the
+   // first bicycle frame doesn't have to decode it inside the SVG scene.
+   mapImage.loading='eager'
+   if(mapImage.decode)mapImage.decode().catch(()=>{})
  }
  if(ride && 'IntersectionObserver' in window){
    const approach=new IntersectionObserver(entries=>{
@@ -251,7 +258,28 @@
    },{rootMargin:'120% 0px'})
    approach.observe($('#bits'))
  }else prepareMap()
- let routeLength=0
+ let routeLength=0,lastPosition=[],landmark=-1
+ // Start decoding before a landmark is needed. Avoid blocking the first
+ // animation frame on a large transparent image.
+ if('IntersectionObserver' in window && !still.matches){
+   const passages=all('.passage')
+   const arrival=new IntersectionObserver(entries=>{
+     for(const {target,isIntersecting} of entries){
+       if(!isIntersecting)continue
+       arrival.unobserve(target)
+       const img=art.children[passages.indexOf(target)]
+       if(img?.decode)img.decode().catch(()=>{})
+       if(!navigator.connection?.saveData){
+         const next=target.nextElementSibling
+         for(const photo of next.querySelectorAll('.campus-view,.campus-scene,.uts-tower')){
+           photo.loading='eager'
+           if(photo.decode)photo.decode().catch(()=>{})
+         }
+       }
+     }
+   },{rootMargin:'40% 0px'})
+   passages.forEach(p=>arrival.observe(p))
+ }
  const chennai=[80.27,13.08],blr=[77.59,12.97],delhi=[77.1,28.56],campus=[75.59,28.36],syd=[151.2,-33.87]
  const indian=[78.2,20.5],north=[76.35,28.5]
  const fmt=(p)=>p.map(v=>v.toFixed(2)).join(' ')
@@ -280,27 +308,37 @@
       (region?'<text class="country" x="'+dx+'" y="'+(dy+20)+'" text-anchor="'+align+'">'+region+'</text>':'')
     towns.append(g)
  }
+ // Sample each path once on a route or viewport change. Subsequent frames
+ // use interpolation, avoiding forced layout between SVG and HTML writes.
+ let routePoints=[]
+ const samples=128
+ function alongRoute(t){
+    const x=t*samples,i=Math.min(samples-1,Math.floor(x)),a=routePoints[i],b=routePoints[i+1]
+    return {x:blend(a.x,b.x,x-i),y:blend(a.y,b.y,x-i)}
+ }
  function track(d){
     for(const p of [trail,path,dotted])p.setAttribute('d',d)
     const L=routeLength=path.getTotalLength()
+    routePoints=Array.from({length:samples+1},(_,i)=>path.getPointAtLength(i*L/samples))
     trail.setAttribute('stroke-dasharray',L+' '+L)
     return L
  }
  function drawJet(x,y,angle,width,index,lift){
     if(index!==frame){
+      const side=bank.naturalWidth/5
       ctx.clearRect(0,0,600,600)
-      if(ready){ctx.drawImage(bank,index%5*600,Math.floor(index/5)*600,600,600,0,0,600,600);frame=index}
+      if(ready){ctx.drawImage(bank,index%5*side,Math.floor(index/5)*side,side,side,0,0,600,600);frame=index}
       else if(plane.naturalWidth)ctx.drawImage(plane,0,0)
     }
-    air.hidden=false
+    if(air.hidden)air.hidden=false
     air.style.transform='translate3d('+(x-300)+'px,'+(y-300-lift)+'px,0) rotate('+angle+'deg) scale('+width/600+')'
-    air.style.filter='drop-shadow(0 '+(17+lift*2)+'px '+(8+lift*.93)+'px #163d5375)'
+    air.style.filter=lightFrame?'none':'drop-shadow(0 25px 14px #163d5360)'
  }
  function move(u,amount,isAir=false,isCycle=false){
     const length=routeLength
-    const a=path.getPointAtLength(u*length)
-    const s=path.getPointAtLength(clamp(u-.009)*length)
-    const b=path.getPointAtLength(clamp(u+.009)*length)
+    const a=alongRoute(u)
+    const s=alongRoute(clamp(u-.009))
+    const b=alongRoute(clamp(u+.009))
     const angle=Math.atan2(b.y-s.y,b.x-s.x)*180/Math.PI
     const lift=Math.sin(u*Math.PI)
     if(isAir){
@@ -314,11 +352,16 @@
  }
  function pop(n,x,t){
     const s=1-Math.pow(1-t,3)+.26*Math.sin(t*Math.PI*1.5)*(1-t)
-    art.setAttribute('visibility',t?'visible':'hidden')
-    ;[...art.children].forEach((el,i)=>el.style.display=n===i?'':'none')
+    if(t && art.hidden)art.hidden=false
+    if(!t && !art.hidden)art.hidden=true
+    if(!t)return
+    if(landmark!==n){
+      landmark=n
+      ;[...art.children].forEach((el,i)=>el.hidden=n!==i)
+    }
 
     const size=Math.min(factor,(H*.51-66)/263,W/(n===2?422:353))
-    art.setAttribute('transform',offset(x,H*.51)+' scale('+Math.max(.001,s*size)+')')
+    art.style.transform='translate3d('+x+'px,'+H*.51+'px,0) scale('+Math.max(.001,s*size)+')'
  }
  function leg(name,msg,mode,position,alpha=1){
    const change=seed!==name
@@ -335,12 +378,16 @@
      cycle.style.display=mode==='bike'?'':'none'
      vehicle.style.display=['car','bike'].includes(mode)?'':'none'
    }
-   art.setAttribute('visibility','hidden')
-   air.hidden=true
+   if(change && !art.hidden)art.hidden=true
+   if(change)air.hidden=mode!=='cover'&&mode!=='air'
    group.setAttribute('visibility','visible')
    group.style.opacity=title.style.opacity=air.style.opacity=String(alpha)
    veil.style.opacity=mode==='cover'?'1':'0'
-   camera(position)
+   // With an opaque local map, the globe underneath cannot be seen.
+   if(!(mode==='car'&&alpha===1) && (change || position.some((v,i)=>v!==lastPosition[i]))){
+     camera(position)
+     lastPosition=position
+   }
    return change
  }
  function cover(t,markers=1){
@@ -352,7 +399,7 @@
        track('M'+fmt(a)+' C'+fmt([W*.48,small?H*.12:H*.139])+' '+fmt([cx*W,H*(small?.147:.195)])+' '+fmt([cx*W,H*.50])+' Q'+fmt([cx*W,b[1]*.99])+' '+fmt(b))
     }
     const u=(small?.239:.358)+.16*ramp(t,0,.16),n=routeLength
-    const p=path.getPointAtLength(u*n),q=path.getPointAtLength((u+.005)*n)
+    const p=alongRoute(u),q=alongRoute(u+.005)
     trail.setAttribute('stroke-dashoffset',n)
     veil.style.opacity=String(fade)
     drawJet(p.x,p.y,Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI-19,Math.min(W*.43,H*.318,325)*(1+.42*(1-fade)),Math.round(10+12*(1-fade)),5)
@@ -401,7 +448,7 @@
       track('M'+fmt(a)+' C'+[pos(193,394),pos(195,367),pos(187,345)].map(fmt).join(' ')+
         ' S'+fmt(pos(152,337))+' '+fmt(pos(134,344))+' Q'+fmt(pos(104,354))+' '+fmt(b))
     }
-    local.setAttribute('transform',offset(left,top)+' scale('+k+')')
+    if(changed)local.setAttribute('transform',offset(left,top)+' scale('+k+')')
     local.style.opacity=String(ramp(t,0,.16)*(1-ramp(t,.84,1)))
     move(ramp(t,.1,.78),v,false,true)
     pop(1,W*.5,ramp(t,.79,.99))
@@ -416,9 +463,13 @@
     move(ramp(t,.09,.75),show*1.21,true)
     pop(2,W*.5,ramp(t,.79,1))
  }
- let lastScene='',selectedStop
+ let measuring=false,mainHeight=0
+ const budget=frameBudget()
+ let lastScene='',selectedStop,lightFrame=false
  function layout(){
-    W=document.documentElement.clientWidth;H=stage.clientHeight
+    const width=document.documentElement.clientWidth
+    const keep=W && (width!==W||stage.clientHeight!==H) ? exhibitions.map(e=>e.fraction()):[]
+    W=width;H=stage.clientHeight
     small=W<730&&W<H
     factor=clamp(Math.min(W/810,H/650),.72,1.18)
     svg.setAttribute('viewBox','0 0 '+W+' '+H)
@@ -432,6 +483,7 @@
     seed=''
     lastScene=''
     arrange()
+    keep.forEach((p,i)=>{if(p!=null)exhibitions[i].restore(p)})
     ranges=['south','cross','east'].map(id=>{
        const el=$('#'+id),y=el.getBoundingClientRect().top+scrollY
        return id==='south'?[0,y+el.offsetHeight-H*.65]:[y-H*.29,el.offsetHeight-H*.32]
@@ -441,6 +493,8 @@
  }
  function draw(){
     scheduled=false
+    lightFrame=budget(performance.now())
+    if(document.documentElement.clientWidth!==W){requestLayout();return}
     const y=Math.max(0,scrollY)
     const current=stops.filter((_,i)=>bounds[i]<y+H*.46).pop()
 
@@ -480,7 +534,16 @@
    if(!scheduled){scheduled=true;requestAnimationFrame(draw)}
  }
  function preload(){
-   if(!still.matches&&!bank.src){bank.fetchPriority="low";bank.onload=()=>{ready=true;frame=-1;queue()};bank.src='art/bank.webp'}
+   if(still.matches||bank.src||navigator.connection?.saveData)return
+   bank.fetchPriority='low'
+   bank.decoding='async'
+   bank.onload=async()=>{
+     if(bank.decode)try{await bank.decode()}catch{return}
+     ready=true
+     frame=-1
+     if(scrollY>0)queue()
+   }
+   bank.src=(W<=700 || devicePixelRatio<=1)?'art/mobile/bank.webp':'art/bank.webp'
  }
 
  plane.onload=()=>{lastScene='';queue()}
@@ -492,13 +555,8 @@
  for(const modal of all('dialog')){
    new MutationObserver(()=>exhibitions.forEach(e=>e.motion())).observe(modal,{attributes:true,attributeFilter:['open']})
  }
- let settled,settleMotion
+ let settled
  addEventListener('scroll',()=>{
-    if(!document.querySelector('dialog[open]')){
-      exhibitions.forEach(e=>e.moving(true))
-      clearTimeout(settleMotion)
-      settleMotion=setTimeout(()=>{exhibitions.forEach(e=>e.moving(false));queue()},155)
-    }
     queue()
     clearTimeout(settled)
     const target=location.href,y=scrollY
@@ -506,13 +564,27 @@
       if(location.href===target&&scrollY===y&&!tableCamera.busy)exhibitions.forEach(e=>e.remember())
     },180)
  },{passive:true})
- addEventListener('resize',layout)
- addEventListener('pageshow',layout)
+ // Mobile browser bars resize the visual viewport mid-gesture. Rebuild
+ // the scene only when the actual layout dimensions have changed.
+ function requestLayout(){
+   if(measuring)return
+   measuring=true
+   requestAnimationFrame(()=>{
+     measuring=false
+     const next=$('#main').offsetHeight
+     if(document.documentElement.clientWidth!==W||stage.clientHeight!==H||next!==mainHeight){
+       layout()
+       mainHeight=$('#main').offsetHeight
+     }
+   })
+ }
+ addEventListener('resize',requestLayout)
+ addEventListener('pageshow',requestLayout)
  still.addEventListener('change',()=>{
     clearTimeout(settled)
     layout()
     focusDesk()
     preload()
  })
- if('ResizeObserver' in window)new ResizeObserver(layout).observe($('#main'))
+ if('ResizeObserver' in window)new ResizeObserver(requestLayout).observe($('#main'))
 })()

@@ -2,6 +2,31 @@
 
 let lastTableScroll=-Infinity
 addEventListener('scroll',()=>{lastTableScroll=performance.now()},{passive:true})
+// Use the same continuous camera path in both galleries. The flat portions
+// keep a table centered without changing the scroll position after a pause.
+function tablePhase(p,reduce) {
+  if(reduce)return Math.round(p)
+  const base=Math.floor(p)
+  const t=Math.min(1,Math.max(0,(p-base-.22)/.56))
+  return base+t*t*(3-2*t)
+}
+
+// Measure consecutive frames only. A pause between gestures isn't a slow frame.
+function frameBudget(){
+  let previous=0, debt=0, economical=false
+  return now=>{
+    const dt=now-previous
+    previous=now
+    if(dt>0&&dt<140){
+      debt=Math.min(16,Math.max(0,debt+(dt>1000/24?4:-.35)))
+      const previousMode=economical
+      if(debt>=7)economical=true
+      if(!debt)economical=false
+      if(previousMode!==economical)document.documentElement.classList.toggle('light-scene',economical)
+    }
+    return economical
+  }
+}
 function exhibitionImage(model) {
   const card=model.querySelector('img')
   const path='art/'+model.dataset.key+'-'
@@ -32,7 +57,8 @@ function exhibitionImage(model) {
         } catch {resolve(null)}
       }
     })
-    image.src=path+kind+'.webp'
+    const compact=kind==='loop' && (matchMedia('(max-width: 700px)').matches || navigator.connection?.saveData)
+    image.src=(compact?'art/mobile/'+model.dataset.key+'-':path)+kind+'.webp'+(kind==='loop'?'?v=30':'')
     return {image,ready}
   }
   function sharpenStill(){
@@ -67,7 +93,11 @@ function exhibitionImage(model) {
     }
     swap(still)
 
-    sharpen=setTimeout(sharpenStill,60)
+    // Avoid transferring a full-size still and a loop together on phones.
+    if(!moving || !matchMedia('(max-width: 700px)').matches)sharpen=setTimeout(function sharpenAfterScroll(){
+      if(performance.now()-lastTableScroll<95)sharpen=setTimeout(sharpenAfterScroll,120)
+      else sharpenStill()
+    },110)
     if(!moving)return
     animate=setTimeout(function startLoop(){
       if(document.hidden||generation!==id)return
@@ -81,12 +111,23 @@ function exhibitionImage(model) {
         if(generation!==id||pending!==request)return
         pending=null
         if(img&&!document.hidden)swap(img)
+        else if(!img)sharpenStill()
       })
     },310)
   }
 }
 
-function paintHall(ctx,w,h,geometry,tablet,p){
+function paintHall(ctx,w,h,geometry,tablet,p,economical=false){
+  // A missed budget should cost decoration, never the next table. Keep
+  // the last full hall texture and use a small compositor-only parallax
+  // while frames are late. A new layout always gets a fresh texture.
+  if(economical && geometry.paintedAt!=null){
+    const shift=Math.sin((p-geometry.paintedAt)*.65)*.012
+    ctx.canvas.style.transform='translate3d('+(shift*w)+'px,0,0) scale('+(1+2.05*Math.abs(shift))+')'
+    return
+  }
+  if(ctx.canvas.style.transform)ctx.canvas.style.transform=''
+  geometry.paintedAt=p
   const blend=(a,b,x)=>a+(b-a)*x
   const gradient = (x,y,xx,yy,stops) => {
     const g=ctx.createLinearGradient(x,y,xx,yy)
@@ -107,11 +148,12 @@ function paintHall(ctx,w,h,geometry,tablet,p){
     const ridge=(x,side)=>vy-h*(.03+side*x+.047*x*x)
     const roof=(x,side)=>[vx-(.475+side*.52)*size*x-size*.063*x*x,ridge(x,side)]
     const curve=(fn,start,end,begin=true)=>{
-      for(let i=0;i<=40;i++) {
-        const a=fn(blend(start,end,i/40))
-        if(begin && !i) ctx.moveTo(...a)
-        else ctx.lineTo(...a)
-      }
+      // Roof, wall and floor edges are quadratic. Draw the exact curves
+      // instead of calculating dozens of line segments on every repaint.
+      const a=fn(start),m=fn((start+end)/2),b=fn(end)
+      if(begin)ctx.moveTo(...a)
+      else ctx.lineTo(...a)
+      ctx.quadraticCurveTo(2*m[0]-(a[0]+b[0])/2,2*m[1]-(a[1]+b[1])/2,...b)
     }
     const spaceLight=gradient(0,0,w,0,[[0,'#f6f8fa'],[.42,'#e9edf1'],[.72,'#cdd6df'],[1,'#f1f6fb']])
     ctx.fillStyle=spaceLight
@@ -148,7 +190,7 @@ function paintHall(ctx,w,h,geometry,tablet,p){
     ctx.closePath()
     ctx.fillStyle=gradient(0,0,0,h*.481,[[0,'#f5fbff'],[.76,'#fefefe'],[1,'#dce5ed']])
     ctx.fill()
-    for(let i=Math.floor(p*4)+40;i>=Math.floor(p*4)-2;i--) {
+    for(let i=Math.floor(p*4)+(economical?20:40);i>=Math.floor(p*4)-2;i--) {
       const t=i-4*p
       if(t< -2.2)continue
       const r=1.41/(1+.32*t)
@@ -177,7 +219,7 @@ function paintHall(ctx,w,h,geometry,tablet,p){
     ctx.save()
     ctx.clip()
     const path=(r,side)=>[vx+size*((side-1.27)*r+.145*r*r+.042*swing*r),eye+(ground-eye)*r]
-    for(let j=-4;j<=6;j++){
+    for(let j=-4;j<=6;j+=economical?2:1){
       ctx.beginPath()
       curve(r=>path(r,j*.66),0,3)
       stroke(.85,'#798a9b32')
@@ -191,7 +233,7 @@ function paintHall(ctx,w,h,geometry,tablet,p){
       ctx.moveTo(x-w,y+h*.15*r)
       ctx.lineTo(x+w,y-h*.15*r)
       stroke(.8,'#70859938')
-      if (i%2===0) stroke(r*h*.063,'#ffffff38')
+      if (!economical && i%2===0) stroke(r*h*.063,'#ffffff38')
     }
 
     const tape=r=>[vx+size*(-.31*r-.035*r*r-.32*r*r*r+.036*swing*r),eye+(ground-eye)*r]
@@ -235,8 +277,8 @@ function placeStand(model,d,depth,geometry,bend){
 
   const dpr=window.devicePixelRatio||1
   const snap=(n,origin=0)=>Math.round((n+origin)*dpr)/dpr-origin
-  const parked=Number.isInteger(d)
-  const width=Math.max(1,snap(parked?extent:size))
+  const parked=d===0
+  const width=Math.max(1,snap(size))
   if(model._displayWidth!==width){
     model.style.width=width+'px'
     model._displayWidth=width
@@ -260,7 +302,7 @@ const tableCamera=(()=>{
     const image=new Image()
     image.decoding='async'
     image.fetchPriority='high'
-    image.src='art/'+key+'-orbit.webp'
+    image.src=(matchMedia('(max-width: 700px)').matches?'art/mobile/':'art/')+key+'-orbit.webp'
     const ready=image.decode?image.decode().then(()=>true,()=>false):Promise.resolve(false)
     const entry=warm={key,image,ready}
     ready.then(ok=>{if(!ok&&warm===entry)warm=null})
@@ -318,6 +360,7 @@ const tableCamera=(()=>{
       const orbit=document.createElement('canvas')
       const c=orbit.getContext('2d')
       if(!c||!r.width||!r.height)return finish()
+      const sw=atlas.image.naturalWidth/6,sh=atlas.image.naturalHeight/5
       orbit.width=600
       orbit.height=690
       const overlay=job.overlay=document.createElement('a')
@@ -351,7 +394,7 @@ const tableCamera=(()=>{
         const x=blend(fromX,W*.5,move),y=blend(fromY,H*.5,move)
         if(n!==previous){
           c.clearRect(0,0,600,690)
-          c.drawImage(atlas.image,n%6*600,Math.floor(n/6)*690,600,690,0,0,600,690)
+          c.drawImage(atlas.image,n%6*sw,Math.floor(n/6)*sh,sw,sh,0,0,600,690)
           previous=n
           orbit.dataset.frame=String(n)
         }

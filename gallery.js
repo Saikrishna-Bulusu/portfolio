@@ -13,10 +13,11 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)')
   if (!ctx || !last || !window.ResizeObserver) return
   let w, h, tablet, step, active = -1, camera = 0, requested = 0, frame = 0
-  let lastPaint=0, settle, geometry, onFloor = true, idle = true
+  let lastPaint=0, settle, geometry, onFloor = true
   const clamp = (x, lo=0, hi=1) => Math.max(lo,Math.min(hi,x))
   const blend = (a,b,x) => a+(b-a)*x
-  const room=p=>paintHall(ctx,w,h,geometry,tablet,p)
+  const budget=frameBudget()
+  const room=p=>paintHall(ctx,w,h,geometry,tablet,p,budget(performance.now()))
   function layout(){
     if(!w) return
     const top = tablet ? $('.brand').getBoundingClientRect().bottom + 12 : 0
@@ -32,7 +33,7 @@
     space.style.bottom=tablet ? stage.clientHeight-$('.exhibits').offsetTop+3+'px' : '0'
     w=space.clientWidth
     h=space.clientHeight
-    const dpi=Math.min(1.4,devicePixelRatio||1,Math.sqrt(1150000/Math.max(1,w*h)))
+    const dpi=Math.min(tablet?1.12:1.4,devicePixelRatio||1,Math.sqrt(1150000/Math.max(1,w*h)))
     if(canvas.width!==Math.round(w*dpi))canvas.width=Math.round(w*dpi)
     if(canvas.height!==Math.round(h*dpi))canvas.height=Math.round(h*dpi)
     ctx.setTransform(dpi,0,0,dpi,0,0)
@@ -84,14 +85,12 @@
     $('.map input').setAttribute('aria-valuetext',(n+1)+' of '+(last+1)+', '+title)
     $('#announcement').textContent=title
     if(focus) copy[n].querySelector('a').focus({preventScroll:true})
-    if(tablet)measure()
+    // ResizeObserver handles changes in placard height.
   }
-  const position=()=>clamp(-floor.getBoundingClientRect().top/step,0,last)
+  let stageWidth=0,stageHeight=0
   function paint(){
     frame=0
-    const part=requested-Math.floor(requested)
-    const target=idle || still.matches ? Math.round(requested) :
-      Math.floor(requested) + part*part*(3-2*part)
+    const target=tablePhase(requested,still.matches)
     const delta=target-camera
     const now=performance.now()
     const dt=Math.max(1,now-lastPaint)
@@ -99,25 +98,25 @@
     camera=Math.abs(delta)<.003 || still.matches || Math.abs(delta)>1.2 || dt>300 ? target : camera+delta*(1-Math.exp(-dt/67))
     // A button or slider chooses the destination even when frames arrive late.
     select(Math.round(Math.abs(requested-Math.round(requested))<.004 ? requested : camera))
-    draw(camera)
+    if(onFloor && (delta!==0||!geometry.drawn)){draw(camera);geometry.drawn=true}
     if(camera!==target)queue()
   }
   function queue(){if(!frame)frame=requestAnimationFrame(paint)}
   function scroll(){
+    if(stage.clientWidth!==stageWidth||stage.clientHeight!==stageHeight)return
     const r=floor.getBoundingClientRect()
     requested=clamp(-r.top/step,0,last)
     const inside=r.bottom>=stage.clientHeight-1
     if(inside!==onFloor) {
       document.body.classList.toggle('at-end',!inside)
       onFloor=inside
+      geometry.drawn=false
       sync()
     }
     clearTimeout(settle)
-    idle=false
     queue()
     const target=location.href,y=scrollY
     settle=setTimeout(()=>{
-      idle=true;queue()
       if(onFloor&&location.href===target&&scrollY===y&&!tableCamera.busy&&location.hash.startsWith('#show-')){
         const hash='#show-'+posters[Math.round(requested)].dataset.key
         if(location.hash!==hash)history.replaceState(null,'',hash)
@@ -125,11 +124,13 @@
     },160)
   }
   function resize(){
-    const fraction=step?position():0
+    const fraction=requested
+    stageWidth=stage.clientWidth
+    stageHeight=stage.clientHeight
     step=Math.max(375,Math.min(690,stage.clientHeight*.72))
     floor.style.height=(stage.clientHeight+last*step)+'px'
     measure()
-    if(onFloor && fraction>0)window.scrollTo(0,floor.offsetTop+fraction*step)
+    if(onFloor && fraction>0)window.scrollTo({top:floor.offsetTop+fraction*step,behavior:'instant'})
     scroll()
   }
   function jump(i){
@@ -137,8 +138,7 @@
     const n=clamp(i,0,last)
     window.scrollTo(0,floor.offsetTop+n*step)
     requested=n
-    idle=true
-    if(Math.abs(n-camera)>1.2)camera=n
+    if(Math.abs(n-camera)>1.2){camera=n;geometry.drawn=false}
     lastPaint=performance.now()
     select(n)
     if(location.hash!=='#show-'+posters[n].dataset.key)history.replaceState(null,'','#show-'+posters[n].dataset.key)
